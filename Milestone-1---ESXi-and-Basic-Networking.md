@@ -37,7 +37,7 @@ After Installing ESXi and configuring its network. You should be able to connect
 
 We will next navigate to storage and rename the empty datastore to datastore1-superx and the the occupied datastore will be deleted. After this we will then add a new datastore by hitting the new datastore button, selecting create new VFMS datastore then next, name the datastore datastore2-superx then select Samsung SSD and hit next, select use full disk and VMFS 6 then hit next, review the summary to make sure it looks something like this and hit finish and confirm by hitting yes on prompt afterwards.
 
-![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/ISON/ISONSS1.png?raw=true)
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-1/datastorecreate.jpg?raw=true)
 
 After this, go to storage and click on the second datastore, hit datastore browse, and confirm that it is empty. If empty create a directory called "isos". After the directory is created, we will want to upload files by hitting update and navigate to  \\rackstation2\CYBER-SHARE\ISOS\S22 to upload some ISO files to our VCenter datastore. The first ISOs we will be uploading is the pfsense and xubuntu isos (pfSense-CE-2.5.2-RELEASE-amd64 and xubuntu-21.10-desktop-amd64). 
 
@@ -53,9 +53,10 @@ Next, go to port group tab and then add a new port group. Call this port group 3
 
 Now we will create our PFSense firewall. Go to Virtual Machines, hit create / register VM, and follow these steps. Create new virtual machine>name it 350-fwx w/ compatibility of ESXi 6.5 (so it can run on any cluster at cyber.local), guest OS family of Other, and Guest OS Version of FreeBSD (64-bit)>use datastore2-superx for storage>Memory to 2 GB and HDD to 8 GB as the Firewall doesn't need that many resources. Also, select thin-provisioned under HDD drop down as that will make the space grow dynamically rather than take up space it isn't using. After this, add a network adapter and assign the first Network Adapter to the VM Network. Then set up the DVD drive to attach the PFSense iso in your datastore. Finally, hit next.>Review VM Settings before selecting Finish, it should look like this.
 
-![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/ISON/ISONSS2.png?raw=true)
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-1/VMSummary1.jpg?raw=true)
 
-![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/ISON/ISONSS3.png?raw=true)
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-1/VMSummary2.jpg?raw=true)
+
 ## vyOS Config and xUbuntu WAN VM Creation
 After the VM is created, power it on using the green play button and open up the console. When it is powered on you will eventually run into a Copyright and Distribution Notice where you will accept. On the next page, select Install pfSense, then continue with default keymap, Auto (ZFS), Install, stripe, VMware Virtual Disk>ok, Last Chance! Yes. After all of this, it will finally begin installing. You will eventually run into "Manual Configuration" Option where you will just select no. Before rebooting, go into shell and power off the VM by typing "poweroff".
 
@@ -63,13 +64,13 @@ When powered off, remove the iso file from the virtual disk drive and take a bas
 
 To make sure everything has been correct so far, you pfSense should look like this upon its first boot up.
 
-![]()
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-1/pfSenseBootup.jpg?raw=true)
 
 Press 2 to assign an interface and IP address, Press 1 to configure WAN first, n for DHCP,  {your_assigned_WAN_IP/24} for WAN IP address, 192.168.3.250 for upstream gateway, n for IPv6, enter nothing for WAN IPv6 address, and y or n for webConfig protocol.
 
 Press 2 to assign an interface and IP address, Press 2 to configure LAN now, 10.0.17.2/24 for LAN IP address, enter nothing since this is LAN, enter nothing for LAN IPv6 address, and n for DHCP server for now. Now both interfaces should be configured and looking something like this 
 
-![]()
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-1/ConfiguredInterfaces.jpg?raw=true)
 
 Next we will be creating our xubuntu VM. Back in VCenter, Creat/Register VM, create new VM>call it xubuntu-wan, 6.5 ESXi, Linux family, Ubuntu 64-bit>datastore2>2 CPU, 3GB mem, 30 GB HDD (thin provision), add another HDD default size thing provision also, put the network first on VM Network for updates, DVD ROM pick xubuntu datastore ISO file. Check summary before hitting finish: 
 
