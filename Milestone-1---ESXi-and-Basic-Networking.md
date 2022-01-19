@@ -39,7 +39,7 @@ We will next navigate to storage and rename the empty datastore to datastore1-su
 
 ![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/ISON/ISONSS1.png?raw=true)
 
-After this, go to storage and click on the second datastore, hit datastore browse, and confirm that it is empty. If empty create a directory called "isos". After the directory is created, we will want to upload files by hitting update and navigate to \\rackstation.cyber.local\isos\F21 to upload some ISO files to our VCenter datastore. The first ISOs we will be uploading is the vyos and xubuntu isos (vyos-rolling-latest and xubuntu-20.04.2.0-desktop-amd64). 
+After this, go to storage and click on the second datastore, hit datastore browse, and confirm that it is empty. If empty create a directory called "isos". After the directory is created, we will want to upload files by hitting update and navigate to  \\rackstation2\CYBER-SHARE\ISOS\S22 to upload some ISO files to our VCenter datastore. The first ISOs we will be uploading is the vyos and xubuntu isos (vyos-rolling-latest and xubuntu-20.04.2.0-desktop-amd64). 
 
 **Networking (vSwitches)**
 
