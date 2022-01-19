@@ -72,13 +72,15 @@ Press 2 to assign an interface and IP address, Press 2 to configure LAN now, 10.
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-1/ConfiguredInterfaces.jpg?raw=true)
 
-Next we will be creating our xubuntu VM. Back in VCenter, Creat/Register VM, create new VM>call it xubuntu-wan, 6.5 ESXi, Linux family, Ubuntu 64-bit>datastore2>2 CPU, 3GB mem, 30 GB HDD (thin provision), add another HDD default size thing provision also, put the network first on VM Network for updates, DVD ROM pick xubuntu datastore ISO file. Check summary before hitting finish: 
+## xUbuntu/MGMT1 WAN Config
 
-![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/VYOS/VYOSSS4.png?raw=true)
+Next we will be creating our xubuntu VM. Back in VCenter, Create/Register VM, create new VM>call it mgmt1, 6.5 ESXi, Linux family, Ubuntu 64-bit>datastore2>2 CPU, 5GB mem, 30 GB HDD (thin provision), put the network first on VM Network for updates, DVD ROM pick xubuntu datastore ISO file. Check summary before hitting finish: 
 
-![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/VYOS/VYOSSS5.png?raw=true)
-## xUbuntu WAN Config
-Power on your newly created xubuntu vm. When greeted with install screen, hit install Xubuntu, confirm US keyboard layout, leave download updates while installing checked off before hitting continue again. Select a disk to format/install xubuntu on and hit continue until you get to where are you page where you will put in NY. Create a generic user that can be used in the snapshots (example Champuser). The hostname should be Ubuntu, the password doesn't have to be too complex. After this, it will begin installing. After it finishes, you will be prompted to restart xubuntu.
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-1/UbuntuVMSummary1.jpg?raw=true)
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-1/UbuntuVMSummary2.jpg?raw=true)
+
+Power on your newly created xubuntu vm. When greeted with install screen, hit install Xubuntu, confirm US keyboard layout, select minimal installation and leave download updates while installing checked off before hitting continue again. Select erase disk and install xubuntu on and hit continue until you get to where are you page where you will put in NY. Create a generic user that can be used in the snapshots (example Champuser). The hostname should be Ubuntu, the password doesn't have to be too complex. After this, it will begin installing. After it finishes, you will be prompted to restart xubuntu.
 
 After the restart, you will be prompted to remove the installation medium, do so in vcenter then hit enter. You will then be greeted with a login page where you can put your recently made creds in. When logged in, if given an update regarding incomplete language support you can run the action now. After that install git:
 
