@@ -51,53 +51,25 @@ Next, go to port group tab and then add a new port group. Call this port group 3
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-1/NewPortGroup.jpg?raw=true)
 
-Now we will create our firewall. Go to Virtual Machines, hit create / register VM, and follow these steps. Create new virtual machine>name it 480-fwx w/ compatibility of ESXi 6.5 (so it can run on any cluster at cyber.local), guest OS family of Linux, and Guest OS Version of Debian GNU/Linux (64-bit)>use datastore2-superx for storage>lower Memory to 1024 MB and HDD to 8 GB as the Firewall doesn't need that many resources. Also, select thin-provisioned under HDD drop down as that will make the space grow dynamically rather than take up space it isn't using. After this, add a network adapter and assign the first Network Adapter to the VM Network. Then set up the DVD drive to attach the Vyos iso in your datastore. Finally, hit next.>Review VM Settings before selecting Finish, it should look like this.
+Now we will create our PFSense firewall. Go to Virtual Machines, hit create / register VM, and follow these steps. Create new virtual machine>name it 350-fwx w/ compatibility of ESXi 6.5 (so it can run on any cluster at cyber.local), guest OS family of Other, and Guest OS Version of FreeBSD (64-bit)>use datastore2-superx for storage>Memory to 2 GB and HDD to 8 GB as the Firewall doesn't need that many resources. Also, select thin-provisioned under HDD drop down as that will make the space grow dynamically rather than take up space it isn't using. After this, add a network adapter and assign the first Network Adapter to the VM Network. Then set up the DVD drive to attach the PFSense iso in your datastore. Finally, hit next.>Review VM Settings before selecting Finish, it should look like this.
 
 ![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/ISON/ISONSS2.png?raw=true)
 
 ![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/ISON/ISONSS3.png?raw=true)
 ## vyOS Config and xUbuntu WAN VM Creation
-After the VM is created, power it on using the green play button and open up the console. The Default creds for vyOS is vyos/vyos. When logged in we will now install the image by typing `install image`. Follow the prompts by saying yes to continue, hitting enter for auto partition, hitting enter for installing image on sda, type `yes` to destroying data in `/dev/sda`, hit enter for default partition size, hit enter for default name for the image, hit enter for default config file to copy. Now enter a strong password for 'vyos' user. Default to sda for which drive GRUB should modify the boot partition on. We will now power off the system to avoid first time boot issues with vyOS by typing `poweroff` and hitting `y`
+After the VM is created, power it on using the green play button and open up the console. When it is powered on you will eventually run into a Copyright and Distribution Notice where you will accept. On the next page, select Install pfSense, then continue with default keymap, Auto (ZFS), Install, stripe, VMware Virtual Disk>ok, Last Chance! Yes. After all of this, it will finally begin installing. You will eventually run into "Manual Configuration" Option where you will just select no. Before rebooting, go into shell and power off the VM by typing "poweroff".
 
-While vyOS is powered off, right-click the VM, edit settings, go to DVD ROM and set it to host device and uncheck connect at power on, then save, right-click VM again and go to snapshots>take snapshot>Name it "Base". Power on the vyos again and begin to configure it after logging in. Add descriptions as well while going through these steps.
+When powered off, remove the iso file from the virtual disk drive and take a base snapshot of the pfSense VM. This will be our base image for pfSense. After that is done, you can turn the VM back on and configure pfSense.
 
-`configure`
+To make sure everything has been correct so far, you pfSense should look like this upon its first boot up.
 
-`set interfaces ethernet eth0 address [WAN address/24]`
+![]()
 
-`set interfaces ethernet eth1 address 10.0.17.2/24`
+Press 2 to assign an interface and IP address, Press 1 to configure WAN first, n for DHCP,  {your_assigned_WAN_IP/24} for WAN IP address, 192.168.3.250 for upstream gateway, n for IPv6, enter nothing for WAN IPv6 address, and y or n for webConfig protocol.
 
-`set protocols static route 0.0.0.0/0 next-hop 192.168.3.250`
+Press 2 to assign an interface and IP address, Press 2 to configure LAN now, 10.0.17.2/24 for LAN IP address, enter nothing since this is LAN, enter nothing for LAN IPv6 address, and n for DHCP server for now. Now both interfaces should be configured and looking something like this 
 
-`set system name-server 192.168.4.4`
-
-`set system name-server 192.168.4.5`
-
-`set service dns forwarding listen-address 10.0.17.2`
-
-`set service dns forwarding allow-from 10.0.17.0/24`
-
-`set service dns forwarding system`
-
-`set nat source rule 10 source address 10.0.17.0/24`
-
-`set nat source rule 10 outbound-interface eth0`
-
-`set nat source rule 10 translation address masquerade`
-
-`set system host-name 480-fwx`
-
-`commit`
-
-`save`
-
-The Config should end up looking like this: 
-
-![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/VYOS/VYOSSS1.png?raw=true)
-
-![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/VYOS/VYOSSS2.png?raw=true)
-
-![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/VYOS/VYOSSS3.png?raw=true)
+![]()
 
 Next we will be creating our xubuntu VM. Back in VCenter, Creat/Register VM, create new VM>call it xubuntu-wan, 6.5 ESXi, Linux family, Ubuntu 64-bit>datastore2>2 CPU, 3GB mem, 30 GB HDD (thin provision), add another HDD default size thing provision also, put the network first on VM Network for updates, DVD ROM pick xubuntu datastore ISO file. Check summary before hitting finish: 
 
