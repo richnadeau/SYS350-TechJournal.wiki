@@ -3,13 +3,15 @@ All documentation for Milestone 1
 ## ESXi Configuration on SuperMicro
 First we want to log in to our SuperMicro server and mount the VMWare Installer onto the server using console redirection. When logged in, go to Remote Control>Console Redirection on the top of the screen. You will click on "Launch Console" and you will download a Console Launcher. Open the console with javaws (make sure you have Java installed on your computer). From here, you can mount a virtual drive like as seen below.
 
-![]()
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-1/ConsoleRedirectSS.jpg?raw=true)
 
 After this, we must shut down the server by going to power control on the launcher and clicking set power off. Then power back on the server by going back to power control and hitting set power on. You will start to see things popping up in the console and will hit F11 on the second screen to choose what you want to boot up to. When you get there choose the "UEFI: ATEN Virtual CDROM YSOJ" and hit enter.
 
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-1/VirtualCDROMSelect.jpg?raw=true)
+
 After a bit of loading, you will hit a screen that looks like this
 
-![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/IVMESXI/IVMESXISS2.png?raw=true)
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-1/WelcomeESXI7Install.jpg?raw=true)
 
 Hit enter at this page, then F11 at the next page to accept User License Agreement. It will then scan for network drives and pick up two drives. We will want to install on the smaller Micron drive now so select that drive and hit enter. It will then scan the drive to see if there is an ESXi or VMFS found on it. If a VMFS is found on it you can click enter on the message saying it cannot be preserved. If an ESXi is found it will ask if you want to upgrade or Install ESXi, you will want to install it and overwrite VMFS or the previous ESXi install.
 
@@ -17,7 +19,7 @@ On the next screen you will want to select US Default for keyboard layout. Then 
 
 After it finishes installing unmount the drive via Virtual Media>Virtual Storage>Clicking "Plug Out" and reboot the server. When it finishes booting it will look something like this in the Console Redirect.
 
-![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/IVMESXI/IVMESXISS3.png?raw=true)
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-1/ESXIInstalled.jpg?raw=true)
 
 From here you will be able to hit F2 and put in your recently made root creds to configure the ESXi. 
 
