@@ -25,8 +25,12 @@ From here you will be able to hit F2 and put in your recently made root creds to
 
 **NOTE:** If your root credentials are not working it is possible that you booted up into a previous ESXi install. To fix this reboot and hit f11 to get to the boot menu and make sure to select the drive that you recently installed your ESXi on 
 
-First we will give the server its assigned static IP. To do this we will go into Configure Management Network>IPv4 Configuration. When there you will select Set Static IPv4 Address and insert your assigned ESXi IP and then hit enter. After that you will configure the DNS statically and make your hostname "superx". Double check to make sure DNS suffix is cyber.local before hitting escape and hitting yes to apply changes to network settings.
+First we will give the server its assigned static IP. To do this we will go into Configure Management Network>IPv4 Configuration. When there you will select Set Static IPv4 Address and insert your assigned ESXi IP and then hit enter. After that you will configure the DNS statically and make your hostname "superx". Double check to make sure DNS suffix is cyber.local before hitting escape and hitting yes to apply changes to network settings. Your network settings should look like this before moving forward.
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-1/NetConfig.jpg?raw=true)
+
 ## ISOs and Networking
+
 **Adding ISOs**
 
 After Installing ESXi and configuring its network. You should be able to connect to it through the browser via its static IP. You can login using root.
