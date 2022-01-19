@@ -90,9 +90,9 @@ Hit y for yes when installing Git. When installed we want to pull and edit a scr
 
 `git clone https://github.com/gmcyber/480share`
 
-`chmod +x /home/champuser/480share/ubuntu-sealer.sh`
+`chmod +x /home/champuser/480share/ubuntu-desktop-sealer.sh`
 
-`sudo /home/champuser/480share/ubuntu-sealer.sh`
+`sudo /home/champuser/480share/ubuntu-desktop-sealer.sh`
 
 Press 'Y' to start the script and allow it to run all the way through (may take some time). After it finishes, remove the repo and shut down the VM.
 
