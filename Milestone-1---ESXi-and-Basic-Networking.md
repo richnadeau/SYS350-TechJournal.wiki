@@ -39,11 +39,17 @@ We will next navigate to storage and rename the empty datastore to datastore1-su
 
 ![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/ISON/ISONSS1.png?raw=true)
 
-After this, go to storage and click on the second datastore, hit datastore browse, and confirm that it is empty. If empty create a directory called "isos". After the directory is created, we will want to upload files by hitting update and navigate to  \\rackstation2\CYBER-SHARE\ISOS\S22 to upload some ISO files to our VCenter datastore. The first ISOs we will be uploading is the vyos and xubuntu isos (vyos-rolling-latest and xubuntu-20.04.2.0-desktop-amd64). 
+After this, go to storage and click on the second datastore, hit datastore browse, and confirm that it is empty. If empty create a directory called "isos". After the directory is created, we will want to upload files by hitting update and navigate to  \\rackstation2\CYBER-SHARE\ISOS\S22 to upload some ISO files to our VCenter datastore. The first ISOs we will be uploading is the pfsense and xubuntu isos (pfSense-CE-2.5.2-RELEASE-amd64 and xubuntu-21.10-desktop-amd64). 
 
 **Networking (vSwitches)**
 
-In the VMWare navigator click on networking, and click the virtual switch tab. Next, Click add standard virtual switch, call the new switch 480-WAN, get rid of the uplink for this vSwitch, and click "add". Next, go to port group tab and then add a new port group. Call this port group 480-WAN and make sure the 480-WAN vSwitch is selected before hitting "add".
+In the VMWare navigator click on networking, and click the virtual switch tab. Next, Click add standard virtual switch, call the new switch 350-Internal, get rid of the uplink for this vSwitch, and click "add".
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-1/NewVSwitch.jpg?raw=true)
+
+Next, go to port group tab and then add a new port group. Call this port group 350-Internal and make sure the 350-Internal vSwitch is selected before hitting "add".
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-1/NewPortGroup.jpg?raw=true)
 
 Now we will create our firewall. Go to Virtual Machines, hit create / register VM, and follow these steps. Create new virtual machine>name it 480-fwx w/ compatibility of ESXi 6.5 (so it can run on any cluster at cyber.local), guest OS family of Linux, and Guest OS Version of Debian GNU/Linux (64-bit)>use datastore2-superx for storage>lower Memory to 1024 MB and HDD to 8 GB as the Firewall doesn't need that many resources. Also, select thin-provisioned under HDD drop down as that will make the space grow dynamically rather than take up space it isn't using. After this, add a network adapter and assign the first Network Adapter to the VM Network. Then set up the DVD drive to attach the Vyos iso in your datastore. Finally, hit next.>Review VM Settings before selecting Finish, it should look like this.
 
