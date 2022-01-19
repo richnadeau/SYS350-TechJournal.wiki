@@ -15,7 +15,7 @@ Hit enter at this page, then F11 at the next page to accept User License Agreeme
 
 On the next screen you will want to select US Default for keyboard layout. Then you will set up the root password for the ESXi (DO NOT forget this password, it is unrecoverable) After that you will be prompted to install the ESXi so click F11 to do so.
 
-After it finishes installing unmount the drive via the supermicro web page as operator and reboot the server. When it finishes booting it will look something like this.
+After it finishes installing unmount the drive via Virtual Media>Virtual Storage>Clicking "Plug Out" and reboot the server. When it finishes booting it will look something like this in the Console Redirect.
 
 ![](https://github.com/richnadeau/SEC480-TechJournal/blob/main/Screenshots/IVMESXI/IVMESXISS3.png?raw=true)
 
