@@ -101,3 +101,8 @@ Press 'Y' to start the script and allow it to run all the way through (may take 
 `sudo shutdown -h now`
 
 When powered off, make sure to change DVD drive to host drive and disconnect (make sure it doesn't reconnect at power on), change the network to 350-Internal, and take a base snapshot of the VM. After the base snapshot is taken, we can then repower it on. After you power you VM back on and log back in, we will need to configure the IP address now that it is on the 350-Internal network. You can do this by editing connections on the top right, IP would be 10.0.17.100, mask 24, gateway 10.0.17.2, and DNS 1.1.1.1
+
+After this is done, we can finish setting up pfSense. Open Chrome on mgmt1 and navigate to 10.0.17.2. Use default pfSense creds to sign in. When on the setup wizard page, hit next, next again, hostname will be pf8>domain will be nadeau.local>primary DNS will be 1.1.1.1>hit next, Timezone is America/New_York>next, uncheck block RFC1918 Private Networks>Next, Secure Admin password>next, Reload. After this, pfSense will now be configured! You can now click finish.
+
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-1/SetupWizard.jpg?raw=true)
