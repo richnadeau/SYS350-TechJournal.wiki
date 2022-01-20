@@ -51,13 +51,16 @@ Next, go to port group tab and then add a new port group. Call this port group 3
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-1/NewPortGroup.jpg?raw=true)
 
+## pfSense VM Creation
+
 Now we will create our PFSense firewall. Go to Virtual Machines, hit create / register VM, and follow these steps. Create new virtual machine>name it 350-fwx w/ compatibility of ESXi 6.5 (so it can run on any cluster at cyber.local), guest OS family of Other, and Guest OS Version of FreeBSD (64-bit)>use datastore2-superx for storage>Memory to 2 GB and HDD to 8 GB as the Firewall doesn't need that many resources. Also, select thin-provisioned under HDD drop down as that will make the space grow dynamically rather than take up space it isn't using. After this, add a network adapter and assign the first Network Adapter to the VM Network. Then set up the DVD drive to attach the PFSense iso in your datastore. Finally, hit next.>Review VM Settings before selecting Finish, it should look like this.
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-1/VMSummary1.jpg?raw=true)
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-1/VMSummary2.jpg?raw=true)
 
-## pfSense Config and xUbuntu WAN VM Creation
+## pfSense Config
+
 After the VM is created, power it on using the green play button and open up the console. When it is powered on you will eventually run into a Copyright and Distribution Notice where you will accept. On the next page, select Install pfSense, then continue with default keymap, Auto (ZFS), Install, stripe, VMware Virtual Disk>ok, Last Chance! Yes. After all of this, it will finally begin installing. You will eventually run into "Manual Configuration" Option where you will just select no. Before rebooting, go into shell and power off the VM by typing "poweroff".
 
 When powered off, remove the iso file from the virtual disk drive and take a base snapshot of the pfSense VM. This will be our base image for pfSense. After that is done, you can turn the VM back on and configure pfSense.
@@ -72,7 +75,7 @@ Press 2 to assign an interface and IP address, Press 2 to configure LAN now, 10.
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-1/ConfiguredInterfaces.jpg?raw=true)
 
-## xUbuntu/MGMT1 WAN Config
+## xUbuntu/MGMT1 WAN Creation and Config
 
 Next we will be creating our xubuntu VM. Back in VCenter, Create/Register VM, create new VM>call it mgmt1, 6.5 ESXi, Linux family, Ubuntu 64-bit>datastore2>2 CPU, 5GB mem, 30 GB HDD (thin provision), put the network first on VM Network for updates, DVD ROM pick xubuntu datastore ISO file. Check summary before hitting finish: 
 
