@@ -57,7 +57,7 @@ Now we will create our PFSense firewall. Go to Virtual Machines, hit create / re
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-1/VMSummary2.jpg?raw=true)
 
-## vyOS Config and xUbuntu WAN VM Creation
+## pfSense Config and xUbuntu WAN VM Creation
 After the VM is created, power it on using the green play button and open up the console. When it is powered on you will eventually run into a Copyright and Distribution Notice where you will accept. On the next page, select Install pfSense, then continue with default keymap, Auto (ZFS), Install, stripe, VMware Virtual Disk>ok, Last Chance! Yes. After all of this, it will finally begin installing. You will eventually run into "Manual Configuration" Option where you will just select no. Before rebooting, go into shell and power off the VM by typing "poweroff".
 
 When powered off, remove the iso file from the virtual disk drive and take a base snapshot of the pfSense VM. This will be our base image for pfSense. After that is done, you can turn the VM back on and configure pfSense.
