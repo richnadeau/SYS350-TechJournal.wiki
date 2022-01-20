@@ -100,6 +100,4 @@ Press 'Y' to start the script and allow it to run all the way through (may take 
 
 `sudo shutdown -h now`
 
-When powered off, make sure to change DVD drive to host drive and disconnect (make sure it doesn't reconnect at power on), change the network to 480WAN, and take a base snapshot of the VM. After the base snapshot is taken, we can then repower it on. After you power you VM back on and log back in, it is a good idea to get rid of the champuser account and create a new account. Use the User app for this. Make sure to make the user you created a part of the admin group before logging out and logging back in to delete the champuser account. When deleting champuser, make sure to delete their files as well.
-
-Next we will need to configure the IP address now that it is on the 480-WAN network. You can do this by editing connections on the top right, IP would be 10.0.17.100, mask 24, gateway and DNS 10.0.17.2
+When powered off, make sure to change DVD drive to host drive and disconnect (make sure it doesn't reconnect at power on), change the network to 350-Internal, and take a base snapshot of the VM. After the base snapshot is taken, we can then repower it on. After you power you VM back on and log back in, we will need to configure the IP address now that it is on the 350-Internal network. You can do this by editing connections on the top right, IP would be 10.0.17.100, mask 24, gateway 10.0.17.2, and DNS 1.1.1.1
