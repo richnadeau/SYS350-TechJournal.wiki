@@ -1,5 +1,11 @@
 # Milestone 1
-All documentation for Milestone 1
+
+## Summary
+
+In this milestone, we start with the Installation of ESXi on a SuperMicro Server. Then we configure our ESXi, datastores, and internal virtual networks. We then create our first two VMs (pfSense firewall and xUbuntu Desktop). We sysprep these VMs, take base snapshots for the future, then finish configuring them so that we can use them. The only difficulties I had in this milestone was gaining remote access to my SuperMicro server and the cyber.local network. I eventually got the VPN working for myself again as well as Student VDI access and was able to complete the lab after that was resolved.
+
+**All documentation for Milestone 1 Below**
+
 ## ESXi Configuration on SuperMicro
 First we want to log in to our SuperMicro server and mount the VMWare Installer onto the server using console redirection. When logged in, go to Remote Control>Console Redirection on the top of the screen. You will click on "Launch Console" and you will download a Console Launcher. Open the console with javaws (make sure you have Java installed on your computer). From here, you can mount a virtual drive like as seen below.
 
