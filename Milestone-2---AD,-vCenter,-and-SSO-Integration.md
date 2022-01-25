@@ -48,7 +48,7 @@ Before we can start installing/configuring ADDS and DNS on our server via SSH PS
 
 When remoted in it should look something like this
 
-
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-2/ssh-as-admin.jpg?raw=true)
 
 Now we will want to install ADDS, insert this command in our SSH PowerShell session to get there
 
@@ -60,6 +60,10 @@ Now we will want to create a new AD Forest, Install DNS, and Promote server to D
 
 You will then be prompted to insert SafeAdmin Password, and then hit "A" on the next prompt to continue the operation of configuring the target server to be the DC, installing DNS, and rebooting it.
 
+To Check to see if the AD and DNS features were installed, you can run this command.
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-2/Get-WindowsFeature.jpg?raw=true)
+
 ## Creating vCenter VM
 
 Take a look in your xubuntu settings and mount the installer to its DVD Drive. Now navigate onto the VM, the installer should now be mounted. Open a terminal and navigate to /media/champuser/VMware VCSA/vcsa-ui-installer/lin64. Once there run the installer like this:
@@ -68,8 +72,8 @@ Take a look in your xubuntu settings and mount the installer to its DVD Drive. N
 
 It will open a window with multiple options. Click Install>Next>Accept Terms, Next>Next>ESXi host - super8.nadeau.local (if in DNS) or super8.cyber.local (if in /etc/hosts), HTTPS port - 443, username/pass - ESXi root/pass, next, Accept certificate>VM name - vcenter, root password - strong root password, next>Deployment Size - Small, Storage Size - Default, next>select datastore2, enable thin disk mode, next> Network - 350-Internal, FQDN - vcenter.nadeau.local, IP Address - 10.0.17.3, Mask 24,  Gateway 17.2, DNS 17.4, next> Check summary
 
-When vCenter finishes stage 1 of deployment process, hit continue to start stage 2 of it. Hit next>time sync mode - sync with NTP servers [pool.ntp.org],next>Create New SSO Domain, vsphere.local, admin/pass, next>uncheck join CEIP, next>Check final summary (Should look something like this
+When vCenter finishes stage 1 of deployment process, hit continue to start stage 2 of it. Hit next>time sync mode - sync with NTP servers [pool.ntp.org],next>Create New SSO Domain, vsphere.local, admin/pass, next>uncheck join CEIP, next>Check final summary (Should look something like this).
 
-
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-2/Stage2-Summary.jpg?raw=true)
 
 Hit finish to complete the install when ready. After a while, you will eventually reach the Stage 2 completion screen. You can now navigate to https://vcenter.nadeau.local to get to the "Getting Started" Page.
