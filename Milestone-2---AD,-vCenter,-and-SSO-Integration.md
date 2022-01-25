@@ -60,4 +60,12 @@ Now we will want to create a new AD Forest, Install DNS, and Promote server to D
 
 You will then be prompted to insert SafeAdmin Password, and then hit "A" on the next prompt to continue the operation of configuring the target server to be the DC, installing DNS, and rebooting it.
 
+## Creating vCenter VM
+
+Take a look in your xubuntu settings and mount the installer to its DVD Drive. Now navigate onto the VM, the installer should now be mounted. Open a terminal and navigate to /media/champuser/VMware VCSA/vcsa-ui-installer/lin64. Once there run the installer like this:
+
+`./installer`
+
+It will open a window with multiple options. Click Install>Next>Accept Terms, Next>Next>ESXi host - super8.nadeau.local (if in DNS) or super8.cyber.local (if in /etc/hosts), HTTPS port - 443, username/pass - ESXi root/pass, next, Accept certificate>VM name - vcenter, root password - strong root password, next>Deployment Size - Small, Storage Size - Default, next>select datastore2, enable thin disk mode, next> Network - 350-Internal, FQDN - vcenter.nadeau.local, IP Address - 10.0.17.3, Mask 24,  Gateway 17.2, DNS 17.4, next> Check summary
+
 
