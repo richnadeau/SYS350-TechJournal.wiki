@@ -96,5 +96,9 @@ After this is done, we will add our super8 as a host under the sys350 datacenter
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-2/Add-Host-Summary.JPG?raw=true)
 
-Next, click manage your licenses at the top (red bar at the top of the vcenter webpage). Next click Add, then enter your vcenter license first.
+Next, click manage your licenses at the top (red bar at the top of the vcenter webpage). Next click Add, then enter your vcenter license first > then name the license "vcenter-sys350" > the click Finish. Then go to Assets and select vcenter.nadeau.local and then click assign license. A window will pop up like below, select vcenter-sys350 and then OK.
+
+Go back to licenses, click add again, enter your vsphere license > name this license "super8 license" > then click Finish. Then go to Assets and click on hosts on the top, select super8.nadeau.local and click assign license, click on "super8 license" the hit OK.
+
+
 
