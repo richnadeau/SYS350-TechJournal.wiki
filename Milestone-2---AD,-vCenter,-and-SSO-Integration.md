@@ -86,4 +86,4 @@ When vCenter finishes stage 1 of deployment process, hit continue to start stage
 
 Hit finish to complete the install when ready. After a while, you will eventually reach the Stage 2 completion screen. You can now navigate to https://vcenter.nadeau.local to get to the "Getting Started" Page.
 
-Next we will navigate to the vmware vcenter server management via https://vcenter.nadeau.local:5480. 
+Next we will navigate to the vmware vcenter server management via https://vcenter.nadeau.local:5480. When logged in, go to "Update" on the left pane then click check updates > Check CD ROM + URL. After it loads, click on the most recent available update and then Stage and Install. Accept User License Agreement > uncheck join CEIP > Check that you've backed up your vCenter server then hit Finish. Staging and Installation of the Update should now begin.
