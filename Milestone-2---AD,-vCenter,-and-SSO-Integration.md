@@ -40,9 +40,9 @@ When booted up and logged in (you can set up Administrator Password now), to mak
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-2/deployer-create.jpg?raw=true)
 
-## AD-350 Services Install
+## AD-350 AD/DNS Install
 
-Before we can start installing/configuring ADDS, DNS, and DHCP on our server via SSH PS, we need to edit the network settings. Edit our AD/DC's network settings so that 10.0.17.4 is the static IP, 255.255.255.0 is the subnet mask, and 10.0.17.2 is the gateway and DNS. Also edit the hostname to ad350-nadeau before continuing onwards. Then restart the server and we can being Installing and configuring the server via SSH PS on our xubuntu machine (that's the way I did it).
+Before we can start installing/configuring ADDS and DNS on our server via SSH PS, we need to edit the network settings. Edit our AD/DC's network settings so that 10.0.17.4 is the static IP, 255.255.255.0 is the subnet mask, and 10.0.17.2 is the gateway and DNS. Also edit the hostname to ad350-nadeau before continuing onwards. Then restart the server and we can being Installing and configuring the server via SSH PS on our xubuntu machine (that's the way I did it).
 
 `ssh administrator@10.0.17.4`
 
@@ -59,3 +59,5 @@ Now we will want to create a new AD Forest, Install DNS, and Promote server to D
 `Install-ADDSForest -DomainName nadeau.local -InstallDns`
 
 You will then be prompted to insert SafeAdmin Password, and then hit "A" on the next prompt to continue the operation of configuring the target server to be the DC, installing DNS, and rebooting it.
+
+
