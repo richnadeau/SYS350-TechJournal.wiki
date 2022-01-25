@@ -87,3 +87,14 @@ When vCenter finishes stage 1 of deployment process, hit continue to start stage
 Hit finish to complete the install when ready. After a while, you will eventually reach the Stage 2 completion screen. You can now navigate to https://vcenter.nadeau.local to get to the "Getting Started" Page.
 
 Next we will navigate to the vmware vcenter server management via https://vcenter.nadeau.local:5480. When logged in, go to "Update" on the left pane then click check updates > Check CD ROM + URL. After it loads, click on the most recent available update and then Stage and Install. Accept User License Agreement > uncheck join CEIP > Check that you've backed up your vCenter server then hit Finish. Staging and Installation of the Update should now begin.
+
+After the install is finished, log back into vcenter as administrator@vsphere.local via https://vcenter.nadeau.local. We will then create a new datacenter. Right click vcenter.nadeau.local and click new datacenter... You will then name the datacenter sys350 like below:
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-2/create-datacenter.JPG?raw=true)
+
+After this is done, we will add our super8 as a host under the sys350 datacenter. Right Click the sys350 datacenter and select Add Host.. > super8.nadeau.local for host name > root credentials > Check Host Summary (Should just describe your ESXi) > Evaluation License (We will soon be putting in an actual license) > Disable Lockdown Mode > VM Location sys350 > Check summary one more time to make sure it looks like below, then click finish.
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-2/Add-Host-Summary.JPG?raw=true)
+
+Next, click manage your licenses at the top (red bar at the top of the vcenter webpage). Next click Add, then enter your vcenter license first.
+
