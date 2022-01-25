@@ -68,4 +68,8 @@ Take a look in your xubuntu settings and mount the installer to its DVD Drive. N
 
 It will open a window with multiple options. Click Install>Next>Accept Terms, Next>Next>ESXi host - super8.nadeau.local (if in DNS) or super8.cyber.local (if in /etc/hosts), HTTPS port - 443, username/pass - ESXi root/pass, next, Accept certificate>VM name - vcenter, root password - strong root password, next>Deployment Size - Small, Storage Size - Default, next>select datastore2, enable thin disk mode, next> Network - 350-Internal, FQDN - vcenter.nadeau.local, IP Address - 10.0.17.3, Mask 24,  Gateway 17.2, DNS 17.4, next> Check summary
 
+When vCenter finishes stage 1 of deployment process, hit continue to start stage 2 of it. Hit next>time sync mode - sync with NTP servers [pool.ntp.org],next>Create New SSO Domain, vsphere.local, admin/pass, next>uncheck join CEIP, next>Check final summary (Should look something like this
 
+
+
+Hit finish to complete the install when ready. After a while, you will eventually reach the Stage 2 completion screen. You can now navigate to https://vcenter.nadeau.local to get to the "Getting Started" Page.
