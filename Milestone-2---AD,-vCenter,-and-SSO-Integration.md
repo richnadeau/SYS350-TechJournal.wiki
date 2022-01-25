@@ -85,3 +85,5 @@ When vCenter finishes stage 1 of deployment process, hit continue to start stage
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-2/Stage2-Summary.jpg?raw=true)
 
 Hit finish to complete the install when ready. After a while, you will eventually reach the Stage 2 completion screen. You can now navigate to https://vcenter.nadeau.local to get to the "Getting Started" Page.
+
+Next we will navigate to the vmware vcenter server management via https://vcenter.nadeau.local:5480. 
