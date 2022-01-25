@@ -36,6 +36,26 @@ After it is installed, do not restart yet to finish configuration. Run [this scr
 
 After your server syspreps itself, it will power off. When powered off, we will disconnect the datastore iso and make sure host device is not connected at power on. Change the network to 350-internals as well. When this is done, take a base snapshot of the Windows Server VM before booting back up.
 
-When booted up and logged in, to make sure deployer is in the local Administrators group you can run this following command:
+When booted up and logged in (you can set up Administrator Password now), to make sure deployer is in the local Administrators group you can run this following command:
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-2/deployer-create.jpg?raw=true)
+
+## AD-350 Services Install
+
+Before we can start installing/configuring ADDS, DNS, and DHCP on our server via SSH PS, we need to edit the network settings. Edit our AD/DC's network settings so that 10.0.17.4 is the static IP, 255.255.255.0 is the subnet mask, and 10.0.17.2 is the gateway and DNS. Also edit the hostname to ad350-nadeau before continuing onwards. Then restart the server and we can being Installing and configuring the server via SSH PS on our xubuntu machine (that's the way I did it).
+
+`ssh administrator@10.0.17.4`
+
+When remoted in it should look something like this
+
+
+
+Now we will want to install ADDS, insert this command in our SSH PowerShell session to get there
+
+`Add-WindowsFeature AD-Domain-Services -IncludeManagementTools`
+
+Now we will want to create a new AD Forest, Install DNS, and Promote server to Domain Controller. Follow these commands and NOTE that you will want to have your hostname changed before this point:
+
+`Install-ADDSForest -DomainName nadeau.local -InstallDns`
+
+You will then be prompted to insert SafeAdmin Password, and then hit "A" on the next prompt to continue the operation of configuring the target server to be the DC, installing DNS, and rebooting it.
