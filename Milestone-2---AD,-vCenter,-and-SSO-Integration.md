@@ -64,6 +64,14 @@ To Check to see if the AD and DNS features were installed, you can run this comm
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-2/Get-WindowsFeature.jpg?raw=true)
 
+To set up the Primary DNS Zone, use this command in Powershell:
+
+`Add-DnsServerPrimaryZone -NetworkID "10.0.17.0/24" -ReplicationScope "Domain"`
+
+Then Add Entries with this command for A records with PTR included:
+
+`Add-DNSServerResourceRecordA -CreatePtr -Name vcenter -IPv4Address 10.0.17.3 -ZoneName nadeau.local`
+
 ## Creating vCenter VM
 
 Take a look in your xubuntu settings and mount the installer to its DVD Drive. Now navigate onto the VM, the installer should now be mounted. Open a terminal and navigate to /media/champuser/VMware VCSA/vcsa-ui-installer/lin64. Once there run the installer like this:
