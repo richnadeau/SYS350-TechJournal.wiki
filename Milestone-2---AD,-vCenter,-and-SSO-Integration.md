@@ -100,5 +100,17 @@ Next, click manage your licenses at the top (red bar at the top of the vcenter w
 
 Go back to licenses, click add again, enter your vsphere license > name this license "super8 license" > then click Finish. Then go to Assets and click on hosts on the top, select super8.nadeau.local and click assign license, click on "super8 license" the hit OK.
 
+## Changing SSO
+
+Next we will want to change SSO to be domain bound to our domain (nadeau.local). This will allow us to log in with domain accounts into our vcenter. First, we need to make sure our AD is using pool.ntp.org for its time. If it is not use this following command to fix that:
+
+`w32tm /config /syncfromflags:manual /manualpeerlist:"pool.ntp.org"`
+
+And check with
+
+`w32tm /query /source`
+
+Once that is sitauted we can go back to VCenter. Log in as Administrator@vsphere.local to your vcenter and go to the Administration panel. Once there go to Configuration under Single Sign On, Go to Active Directory Domain the select Join AD. Domain = nadeau.local, and enter your domain admin creds to join. NOTE: Your VCenter will need to reboot to join your domain.
+
 
 
