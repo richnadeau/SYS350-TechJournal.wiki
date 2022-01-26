@@ -98,6 +98,8 @@ After this is done, we will add our super8 as a host under the sys350 datacenter
 
 Next, click manage your licenses at the top (red bar at the top of the vcenter webpage). Next click Add, then enter your vcenter license first > then name the license "vcenter-sys350" > the click Finish. Then go to Assets and select vcenter.nadeau.local and then click assign license. A window will pop up like below, select vcenter-sys350 and then OK.
 
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-2/assign-vcenter-license.JPG?raw=true)
+
 Go back to licenses, click add again, enter your vsphere license > name this license "super8 license" > then click Finish. Then go to Assets and click on hosts on the top, select super8.nadeau.local and click assign license, click on "super8 license" the hit OK.
 
 ## Changing SSO
@@ -110,7 +112,14 @@ And check with
 
 `w32tm /query /source`
 
-Once that is sitauted we can go back to VCenter. Log in as Administrator@vsphere.local to your vcenter and go to the Administration panel. Once there go to Configuration under Single Sign On, Go to Active Directory Domain the select Join AD. Domain = nadeau.local, and enter your domain admin creds to join. NOTE: Your VCenter will need to reboot to join your domain.
+Once that is situated we can go back to VCenter. Log in as Administrator@vsphere.local to your VCenter and go to the Administration panel. Once there go to Configuration under Single Sign On, Go to Active Directory Domain the select Join AD. Domain = nadeau.local, and enter your domain admin creds to join. NOTE: Your VCenter will need to reboot to join your domain.
 
+Once your VCenter reboots, log back in and return to the configuration for single sign on. When there, go to identity source and Add an Identity Source. Identity Source type can be Active Directory (Integrated Windows Auth), domain should be nadeau.local, and Use machine account should be selected like below.
 
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-2/Adding-Identity-Source.JPG?raw=true)
 
+When this is done, select the Identity source just created and make that the default source by hitting "Set as default". Next, go to Users and Computers under single sign on, then go to groups and find the Administrator group. Select the group, you should only see Administrator@vsphere.local in this group for now but we will want to add domain admins to this group. Click Add members, change domain to nadeau.local and search for the domain admins group. Select the group then save (see below screenshot).
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-2/vcenter-group-perms.JPG?raw=true)
+
+Now we can log out and then log back in as our domain admin account on nadeau.local and the Milestone is complete!
