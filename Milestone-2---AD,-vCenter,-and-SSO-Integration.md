@@ -1,5 +1,9 @@
 # Milestone 2
 
+## Summary
+
+In this milestone, we installed Windows Server 2019, installed and configure AD and DNS onto that server, Installed VCenter, Assigned Licenses to vcenter and vsphere, and did SSO Integration for our VCenter with our domain! We sysprepped our windows server first and took a base snapshot so that we can clone more of them in the future. The only difficulty I had during this lab was figuring out how to get the AD server to sync with pool.ntp.org. After a little bit of digging I found the command line solution I documented below and it ended up working out for me as I was able to add my domain to the VCenter server. NOTE: Sysprepping the server the night before really saved me a lot of time during class today, recommend it for anyone taking this class in the future as the updates can take hours to install.
+
 ## Uploading ISOs using SSH/wget
 
 Log into your ESXi from your management box and enable SSH in Host>Manage>Services. 
@@ -20,7 +24,7 @@ After this is done, we will being setting up our AD
 
 ## AD Creation and Sysprep
 
-When creating new VM, Name it 350ad-lastname, esxi 6.5, Guest OS family Windows, Microsoft Windows Server 2016 (64-bit)>Datastore2>2 CPUs, 4 GB of RAM, 40 GB Thin provisioned space, set it to VM Network for updates on the set up (we will switch this to 350-internal soon),  CD/DVD Drive Data ISO File pointing at Windows server datastore>Check summary then finish.
+When creating new VM, Name it 350ad-lastname, esxi 6.5, Guest OS family Windows, Microsoft Windows Server 2019 (64-bit)>Datastore2>2 CPUs, 4 GB of RAM, 40 GB Thin provisioned space, set it to VM Network for updates on the set up (we will switch this to 350-internal soon),  CD/DVD Drive Data ISO File pointing at Windows server datastore>Check summary then finish.
 
 After the VM is created boot it up and wait for set up (may take a while). Go through the defaults until you get to selecting the operating system that we want. We will want the Server 2019 (Desktop Experience) for the GUI. Then go through the defaults until you get to built in Admin password part.
 
