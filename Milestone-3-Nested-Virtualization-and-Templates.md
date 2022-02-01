@@ -23,3 +23,7 @@ We will now do this two more times with Nested2 and Nested3, only changing the I
 Next, we will edit the port group settings to accept promiscuous mode and forged transmits. I went and did this by logging into my superx ESXi as root but you should be able to do this in vcenter as an administrator as well.
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-3/Editing-Port-Group-Settings.JPG?raw=true)
+
+### Adding nested1,2,3 to your sys350 datacenter
+
+Next we will want to add and license these newly created nested VMs to our sys350 datacenter.
