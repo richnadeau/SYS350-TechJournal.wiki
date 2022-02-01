@@ -35,3 +35,7 @@ From there, put nested1.nadeau.local as hostname>root creds for nested1 ESXi>Say
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-3/Add-Host-Summary.JPG?raw=true)
 
 Repeat the same for Nested2 and Nested3
+
+### VM -> Template -> OVA
+
+We will now create a new base VM for Ubuntu 20.04.3. Create new VM and besides selecting Ubuntu 64-bit for guest OS, DataStore ISO file for ISO, and thin provisioned drive, the defaults will work great. We will then power on the VM and set it up for a base snapshot.
