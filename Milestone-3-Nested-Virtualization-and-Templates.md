@@ -19,3 +19,7 @@ Put in the URL for where the OVF/OVA template file is you want to deploy>Name it
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-3/nested-template2.JPG?raw=true)
 
 We will now do this two more times with Nested2 and Nested3, only changing the IPs being used to 10.0.17.30 and 10.0.17.40 respectively.
+
+Next, we will edit the port group settings to accept promiscuous mode and forged transmits. I went and did this by logging into my superx ESXi as root but you should be able to do this in vcenter as an administrator as well.
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-3/Editing-Port-Group-Settings.JPG?raw=true)
