@@ -17,3 +17,5 @@ Put in the URL for where the OVF/OVA template file is you want to deploy>Name it
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-3/nested-template1.JPG?raw=true)
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-3/nested-template2.JPG?raw=true)
+
+We will now do this two more times with Nested2 and Nested3, only changing the IPs being used to 10.0.17.30 and 10.0.17.40 respectively.
