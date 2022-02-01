@@ -33,3 +33,5 @@ Next we will want to add and license these newly created nested VMs to our sys35
 From there, put nested1.nadeau.local as hostname>root creds for nested1 ESXi>Say Yes to verify cert>Check Summary really quick>Select Superx license>Disable Lockdown Mode> Sys350 VM location>check summary again then hit finish.
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-3/Add-Host-Summary.JPG?raw=true)
+
+Repeat the same for Nested2 and Nested3
