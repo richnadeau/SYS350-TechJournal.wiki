@@ -11,3 +11,9 @@ Then, we will want to go to our ESXi console (not vcenter) and set pf, mgmt1, ad
 Next we will go onto our MGMT box and navigate to vcenter. Login as your domain admin account, right-click your SYS350 folder, then deploy OVF Template.
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-3/Deploy-OVF-Template.JPG?raw=true)
+
+Put in the URL for where the OVF/OVA template file is you want to deploy>Name it "Nested 1">SuperX is compute resource>Review Template Details>Accept License All Agreements>Thin Provisioned Virtual Disk Format, Datastore2-superx>350-Internal Source Network>nested1 for hostname, 10.0.17.20 ip, 255.255.255.0 netmask, 10.0.17.2 gateway, 10.0.17.4 DNS, nadeau.local Domain, pool.ntp.org NTP, ESXI Root Pass, SSH Public Key generated and put in, Enable SSH, Automatically create local VMFS Datastore checked, Enable support of cloning Nested ESXI VM checked>Double check summary to make sure it looks like below then hit finish.
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-3/nested-template1.JPG?raw=true)
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-3/nested-template2.JPG?raw=true)
