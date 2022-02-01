@@ -6,6 +6,8 @@ Then, we will want to go to our ESXi console (not vcenter) and set pf, mgmt1, ad
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-3/Autostart.JPG?raw=true)
 
+### Deploying OVF Template
+
 Next we will go onto our MGMT box and navigate to vcenter. Login as your domain admin account, right-click your SYS350 folder, then deploy OVF Template.
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-3/Deploy-OVF-Template.JPG?raw=true)
