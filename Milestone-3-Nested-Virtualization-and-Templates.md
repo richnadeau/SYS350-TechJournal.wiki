@@ -26,4 +26,10 @@ Next, we will edit the port group settings to accept promiscuous mode and forged
 
 ### Adding nested1,2,3 to your sys350 datacenter
 
-Next we will want to add and license these newly created nested VMs to our sys350 datacenter.
+Next we will want to add and license these newly created nested VMs to our sys350 datacenter. To do this we will first power them all on. After they all load up and can be connected to, go back to vcenter and make sure you are logged in as an administrator. Right-click on sys350 datacenter and click Add Host...
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-3/Add-Host.JPG?raw=true)
+
+From there, put nested1.nadeau.local as hostname>root creds for nested1 ESXi>Say Yes to verify cert>Check Summary really quick>Select Superx license>Disable Lockdown Mode> Sys350 VM location>check summary again then hit finish.
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-3/Add-Host-Summary.JPG?raw=true)
