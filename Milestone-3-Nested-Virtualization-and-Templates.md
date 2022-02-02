@@ -1,4 +1,10 @@
-### Prerequisite things (Updating DNS, AutoStart VMs, Etc.)
+# Milestone 3
+
+## Summary
+
+In this milestone, I updated DNS entries for three nested VMs that were created with ESXi and licensed. These Nested VMs were also added as hosts to vcenter. Autostart was also enabled for our firewall, mgmt1, ad, and vcenter. DHCP was configured on AD server so deployed templates that might not have been given static IPs can be given dynamic IP addresses. I also made a template for an ubuntu and centos7 server and deployed clones of them from those templates. Nothing really got me stuck on this milestone as everything went relatively smoothly besides waiting for installations to occur.
+
+## Prerequisite things (Updating DNS, AutoStart VMs, DHCP)
 
 First, we will want to add three DNS entries for our Nested VMs we will be creating (refer to Milestone 2 documentation on how to do that).
 
@@ -6,7 +12,23 @@ Then, we will want to go to our ESXi console (not vcenter) and set pf, mgmt1, ad
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-3/Autostart.JPG?raw=true)
 
-### Deploying OVF Template
+We will also want to install and configure DHCP on our AD. I did this in Powershell on AD using the following commands.
+
+`Add-WindowsFeature DHCP -IncludeManagementTools`
+
+`Add-DhcpServerInDC -DnsName ad350-nadeau.nadeau.local -IPAddress 10.0.17.4`
+
+`Add-DhcpServerV4Scope -Name "DHCP Scope" -StartRange 10.0.17.101 -EndRange 10.0.17.150 -SubnetMask 255.255.255.0`
+
+`Set-DhcpServerV4OptionValue -DnsServer 10.0.17.4 -Router 10.0.17.2`
+
+`Set-DhcpServerv4Scope -ScopeId 10.0.17.4 -LeaseDuration 1.00:00:00`
+
+`Restart-service DHCPserver`
+
+DHCP will not be working on the 350-internal network!
+
+## Deploying OVF Template
 
 Next we will go onto our MGMT box and navigate to vcenter. Login as your domain admin account, right-click your SYS350 folder, then deploy OVF Template.
 
@@ -24,7 +46,7 @@ Next, we will edit the port group settings to accept promiscuous mode and forged
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-3/Editing-Port-Group-Settings.JPG?raw=true)
 
-### Adding nested1,2,3 to your sys350 datacenter
+## Adding nested1,2,3 to your sys350 datacenter
 
 Next we will want to add and license these newly created nested VMs to our sys350 datacenter. To do this we will first power them all on. After they all load up and can be connected to, go back to vcenter and make sure you are logged in as an administrator. Right-click on sys350 datacenter and click Add Host...
 
@@ -36,7 +58,7 @@ From there, put nested1.nadeau.local as hostname>root creds for nested1 ESXi>Say
 
 Repeat the same for Nested2 and Nested3
 
-### VM -> Template -> OVA
+## VM -> Template -> OVA
 
 We will now create a new base VM for Ubuntu 20.04.3. Create new VM (name it ubuntu.20.04) and besides selecting Ubuntu 64-bit for guest OS, DataStore ISO file for ISO, and thin provisioned drive, the defaults will work great. We will then power on the VM and set it up for a base snapshot.
 
