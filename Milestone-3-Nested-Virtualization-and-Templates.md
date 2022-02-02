@@ -76,6 +76,8 @@ Next we will clone the template we made earlier into a new ubuntu VM. To do this
 
 We will now do this same process for a CentOS machine. Once again, create a new VM (name it centos7.2009) and besides selecting centos 7 64-bit for guest OS, DataStore ISO file for ISO, and thin provisioned drive, the defaults will work great. We will then power on the VM and set it up for a base snapshot.
 
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-3/centos7-summary.JPG?raw=true)
+
 When CentOS is started up, you will select centos7 install, then you will need to press enter to begin installation. You should then be greeted with language page, pick English then continue. Next go to networking and connect ethernet (should get DHCP address) and set hostname to centos7.2009. Time can be Americas/New_York. Installation Destination can be automatically configured partition wise. Minimal Installation should work fine too. Begin Installation. While it installs create deployer account with strong password, make sure to select make this user administrator. Root password does not need to be set as we will not need to use the root account. When the installation is done, you will be prompted to reboot.
 
 After the reboot, we will log in as deployer and finish up the base image before shutting back down. 
