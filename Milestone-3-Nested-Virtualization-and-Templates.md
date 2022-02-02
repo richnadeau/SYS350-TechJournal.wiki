@@ -43,3 +43,5 @@ We will now create a new base VM for Ubuntu 20.04.3. Create new VM and besides s
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-3/ubuntu-summary.JPG?raw=true)
 
 When Ubuntu is started up, it should get a DHCP address if DHCP is set up on your network (if it isn't just set it up now on your AD). just go through the default settings for setting up ubuntu until you get to profile setup. Here you will want deployer to be your name and username, ubuntu to be the server's name, and a strong password set for your deployer password. We want to set it up using a deployer account so it can be on all the base ubuntu images/templates.
+
+On the next screen, select Install OpenSSH server. Then on the next screen skip over all the services and hit done. It will now take a bit to finish the installation of ubuntu 20.04.
