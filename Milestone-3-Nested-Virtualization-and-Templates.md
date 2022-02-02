@@ -44,4 +44,28 @@ We will now create a new base VM for Ubuntu 20.04.3. Create new VM and besides s
 
 When Ubuntu is started up, it should get a DHCP address if DHCP is set up on your network (if it isn't just set it up now on your AD). just go through the default settings for setting up ubuntu until you get to profile setup. Here you will want deployer to be your name and username, ubuntu to be the server's name, and a strong password set for your deployer password. We want to set it up using a deployer account so it can be on all the base ubuntu images/templates.
 
-On the next screen, select Install OpenSSH server. Then on the next screen skip over all the services and hit done. It will now take a bit to finish the installation of ubuntu 20.04.
+On the next screen, select Install OpenSSH server. Then on the next screen skip over all the services and hit done. It will now take a bit to finish the installation of ubuntu 20.04. When finished, it will prompt you to reboot. During the reboot, remove the disconnect the CD Drive and set it to client device. When it turns back on log in to deployer and run these commands to finish base set up:
+
+`sudo apt update`
+
+`sudo apt install open-vm-tools`
+
+`sudo apt install perl`
+
+`history -w -c`
+
+`shutdown`
+
+When shutdown, ensure that the Virtual CD Drive is not connected and is set to client device, then take a base snapshot like we did in the previous lab with the other base snapshots.
+
+ Now we will turn this powered off ubuntu VM into a template. In vcenter as an administrator, right-click on the VM>click template>Convert to template.
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-3/Template-Creation.JPG?raw=true)
+
+Confirm the conversion to a template. After this is done, you will notice you can no longer manage the VMs snapshots or turn it on anymore because it is no longer a VM but now just a template. Next we will hunt down the VM Customization Specifications by clicking on the three lines in the top left of vcenter, clicking on shortcuts, then finding the VM customization button.
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-3/VM-Custom-Specs.JPG?raw=true)
+
+Here we will hit add... then begin a new VM customization specification. Name will be ubuntu.20.04, vcenter server is vcenter.nadeau.local, Linux Guest OS>Enter a name in Clone/Deploy Wizard for computer name, Domain name is nadeau.local>Area US, Location Eastern, hardware clock set to UTC>Do not use customization script>Manually select custom settings, edit NIC1 to Prompt user for an IPv4 address when specification is used and do not use IPv6>Primary DNS should be 10.0.17.4 and search path to add is nadeau.local>Check summary then finish
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-3/VM-Custom-Specs-Summary.JPG?raw=true)
