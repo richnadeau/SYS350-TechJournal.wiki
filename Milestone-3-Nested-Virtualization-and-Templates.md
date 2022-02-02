@@ -41,3 +41,5 @@ Repeat the same for Nested2 and Nested3
 We will now create a new base VM for Ubuntu 20.04.3. Create new VM and besides selecting Ubuntu 64-bit for guest OS, DataStore ISO file for ISO, and thin provisioned drive, the defaults will work great. We will then power on the VM and set it up for a base snapshot.
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-3/ubuntu-summary.JPG?raw=true)
+
+When Ubuntu is started up, it should get a DHCP address if DHCP is set up on your network (if it isn't just set it up now on your AD). just go through the default settings for setting up ubuntu until you get to profile setup. Here you will want deployer to be your name and username, ubuntu to be the server's name, and a strong password set for your deployer password. We want to set it up using a deployer account so it can be on all the base ubuntu images/templates.
