@@ -69,3 +69,7 @@ Confirm the conversion to a template. After this is done, you will notice you ca
 Here we will hit add... then begin a new VM customization specification. Name will be ubuntu.20.04, vcenter server is vcenter.nadeau.local, Linux Guest OS>Enter a name in Clone/Deploy Wizard for computer name, Domain name is nadeau.local>Area US, Location Eastern, hardware clock set to UTC>Do not use customization script>Manually select custom settings, edit NIC1 to Prompt user for an IPv4 address when specification is used and do not use IPv6>Primary DNS should be 10.0.17.4 and search path to add is nadeau.local>Check summary then finish
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-3/VM-Custom-Specs-Summary.JPG?raw=true)
+
+Next we will clone the template we made earlier into a new ubuntu VM. To do this right-click on sys350 in vcenter and select New Virtual Machine... From there select the "Deploy from template">Click Data Center, drop down sys350 and you will find the ubuntu template, select that>Name it ubuntu-clone1, select sys350 for location>superx for compute resource>datastore2, thin provision>Select customize the operating system>select ubuntu.20.04 custom guest OS>computer name can be ubuntuclone1, IP address 10.0.17.51, subnet and gateway should be set up already correctly from before>Check Summary.
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-3/template-deploy-summary.JPG?raw=true)
