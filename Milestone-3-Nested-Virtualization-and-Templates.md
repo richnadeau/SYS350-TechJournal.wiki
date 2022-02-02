@@ -38,7 +38,7 @@ Repeat the same for Nested2 and Nested3
 
 ### VM -> Template -> OVA
 
-We will now create a new base VM for Ubuntu 20.04.3. Create new VM and besides selecting Ubuntu 64-bit for guest OS, DataStore ISO file for ISO, and thin provisioned drive, the defaults will work great. We will then power on the VM and set it up for a base snapshot.
+We will now create a new base VM for Ubuntu 20.04.3. Create new VM (name it ubuntu.20.04) and besides selecting Ubuntu 64-bit for guest OS, DataStore ISO file for ISO, and thin provisioned drive, the defaults will work great. We will then power on the VM and set it up for a base snapshot.
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-3/ubuntu-summary.JPG?raw=true)
 
@@ -58,7 +58,7 @@ On the next screen, select Install OpenSSH server. Then on the next screen skip 
 
 When shutdown, ensure that the Virtual CD Drive is not connected and is set to client device, then take a base snapshot like we did in the previous lab with the other base snapshots.
 
- Now we will turn this powered off ubuntu VM into a template. In vcenter as an administrator, right-click on the VM>click template>Convert to template.
+Now we will turn this powered off ubuntu VM into a template. In vcenter as an administrator, right-click on the VM>click template>Convert to template.
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-3/Template-Creation.JPG?raw=true)
 
@@ -73,3 +73,29 @@ Here we will hit add... then begin a new VM customization specification. Name wi
 Next we will clone the template we made earlier into a new ubuntu VM. To do this right-click on sys350 in vcenter and select New Virtual Machine... From there select the "Deploy from template">Click Data Center, drop down sys350 and you will find the ubuntu template, select that>Name it ubuntu-clone1, select sys350 for location>superx for compute resource>datastore2, thin provision>Select customize the operating system>select ubuntu.20.04 custom guest OS>computer name can be ubuntuclone1, IP address 10.0.17.51, subnet and gateway should be set up already correctly from before>Check Summary.
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-3/template-deploy-summary.JPG?raw=true)
+
+We will now do this same process for a CentOS machine. Once again, create a new VM (name it centos7.2009) and besides selecting centos 7 64-bit for guest OS, DataStore ISO file for ISO, and thin provisioned drive, the defaults will work great. We will then power on the VM and set it up for a base snapshot.
+
+When CentOS is started up, you will select centos7 install, then you will need to press enter to begin installation. You should then be greeted with language page, pick English then continue. Next go to networking and connect ethernet (should get DHCP address) and set hostname to centos7.2009. Time can be Americas/New_York. Installation Destination can be automatically configured partition wise. Minimal Installation should work fine too. Begin Installation. While it installs create deployer account with strong password, make sure to select make this user administrator. Root password does not need to be set as we will not need to use the root account. When the installation is done, you will be prompted to reboot.
+
+After the reboot, we will log in as deployer and finish up the base image before shutting back down. 
+
+`sudo yum update`
+
+`sudo yum install open-vm-tools`
+
+`sudo yum install perl`
+
+`history -w -c`
+
+`sudo shutdown`
+
+When shutdown, ensure that the Virtual CD Drive is not connected and is set to client device, then take a base snapshot like we did in the previous lab with the other base snapshots.
+
+Now we will turn this powered off centos7 VM into a template. In vcenter as an administrator, right-click on the VM>click template>Convert to template.
+
+Go back to VM customization specifications, as we will now create one for centos7.2009. Name will be centos7.2009, vcenter server is vcenter.nadeau.local, Linux Guest OS>Enter a name in Clone/Deploy Wizard for computer name, Domain name is nadeau.local>Area US, Location Eastern, hardware clock set to UTC>Do not use customization script>Manually select custom settings, edit NIC1 to Prompt user for an IPv4 address when specification is used and do not use IPv6>Primary DNS should be 10.0.17.4 and search path to add is nadeau.local>Check summary then finish.
+
+Next we will clone the template we made earlier into a new centos7 VM. To do this right-click on sys350 in vcenter and select New Virtual Machine... From there select the "Deploy from template">Click Data Center, drop down sys350 and you will find the centos7 template, select that>Name it centos7-clone1, select sys350 for location>superx for compute resource>datastore2, thin provision>Select customize the operating system>select centos7.2009 custom guest OS>computer name can be centos7clone1, IP address 10.0.17.61, subnet and gateway should be set up already correctly from before>Check Summary.
+
+Power on the VM and it will connect to the network using the IP you gave it during the template deployment done above.
