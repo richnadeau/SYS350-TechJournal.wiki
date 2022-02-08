@@ -21,3 +21,6 @@ Open up VSCode an go to source control (ctrl+shift+G) and select clone repositor
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-4/VSCode-Config.JPG?raw=true)
 
+Once you select your repo, you will then be prompted to where you want to put the repository. Your user's document folder is a good place to put it.
+
+## Python Scripting
