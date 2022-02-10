@@ -38,3 +38,15 @@ Click on the "Install" button for that package and it will start installing the 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-4/pfip.JPG?raw=true)
 
 ## Python Scripting
+
+For the first Python Script I made for this milestone, [connect.py](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Tools/Python/connect.py), I imported getpass and json. JSON was imported so that I can pull values from [vm-utils.json](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Tools/Python/vm-utils.json) and use them in my connect.py script. Getpass was imported so that I can be prompted to insert the password for my admin account to log into vcenter. The main goal of connect.py is just to create a session on my vcenter host for my admin account using my admin accounts creds.  This can be used so that I can run commands, the three commented out lines at the end of the connect.py script would show the info of my vcenter host on a successful log in.
+
+The other python script that was created, [menu.py](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Tools/Python/menu.py), was an interactive menu that would let us do certain things with our VCenter environment like read the current session details or pull VM details. My Connect script was imported so that a session can be created if given the correct password so that the user would be able to interact with the VCenter host with this menu properly. Disconnect from pyvim was also imported so my session could be disconnected after the user is done so we do not have a bunch of open instances laying around. 
+
+Option 1 would give the user basic Info on the logged into VCenter Host.
+
+Option 2 would give the user the current session details like who they are logged in as, from what IP address, and what VCenter Host is being interacted with
+
+Option 3 helps the user pull VM Info. When 3 is selected it will prompt the user to put in a VM name on the VCenter Host. If nothing is put in, it will pull all the VMs and their info. If a user enters a name of a VM, it will pull up any VM that has that name in its name and its info (e.g. if a user types in "Nested" it will pull Nested1, Nested2, and Nested 3). The info given to the user about the VM includes its Name, State (Running, Stopped, etc.), Number of CPU Processors, Memory Total, and first listed IP Address.
+
+Option 0 will exit the program and close your session. 
