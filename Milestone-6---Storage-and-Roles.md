@@ -27,3 +27,11 @@ Select NFS>NFS 3>name: synology-super8, folder: /volume1/super8, server: 192.168
 You should now be able to click on the new datastore and see any test files that were put in there from earlier.
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-6/NFS-Datastore-Added.JPG?raw=true)
+
+### Deploying Template to our NFS Datastore
+
+Right Click on sys350 and select Deploy OVF template... option. Select URL and paste in the URL to the template you want to deploy from (http://192.168.3.110/ova/xubuntu.21.10.2022.base.ova in my case)>Name the VM name "xubuntu.21.10.2022.base">compute resource can be super8.cyber.local>Review Details and hit next>Select synology-super8 for storage and make sure it is thinly provisioned>Make sure destination network is 350-internal>Check Summary and hit finish.
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-6/NFS-Deployment-Summary.JPG?raw=true)
+
+This action will take a while, so take a break during this step.
