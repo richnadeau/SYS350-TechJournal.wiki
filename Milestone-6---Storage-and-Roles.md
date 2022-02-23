@@ -4,6 +4,8 @@
 
 In this lab, we added a new NFS datastore to our VCenter environment. We ended up deploying an OVF template onto that NFS share as well (an XUbuntu base image). This part of the lab was a little confusing at first as I was making sure I could connect to my NFS share in my environment but was having difficulties due to my xUbuntu mgmt VM being a little buggy. I was able to fix this by using CIFS utils to get around my buggy file manager and confirm I could connect to it. Also, the exporting of the xUbuntu OVF file took a long time as well which slowed down productivity for me, but it eventually finished without any errors. After that, I played around with roles in VCenter by making different Users and Groups in AD and giving them different roles for different folders that they would need access too. I also cloned and edited some of these roles so that they could fit some more of my needs (disabling power options to users with the role). The roles section was relatively smooth and a good refresher for me as I have done a bunch of this sort of stuff at the Leahy Center.
 
+Also, I did some digging about why NFSv3 is not exactly the most secure because it cannot use Kerberos 5 for authentication to it. The best way to limit connections to it is by limiting which network can connect to it. This is why this NFS version should only be used on closed off networks where no one externally can connect to it.
+
 ### Connecting to our SMB shared folder
 
 I connected to my SMB shared folder using CIFS to mount it onto my drive. These are the following commands I ran to get it working
