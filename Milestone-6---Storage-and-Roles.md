@@ -57,3 +57,13 @@ Next, we will give our power users power user access onto the shared-vms folder 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-6/shared-vms-perms.jpg?raw=true)
 
 Now you should be able to log in as alice, bob, or charlie and see the "shared-vms" folder. However, there are only limited actions bob and charlie can do compared to alice as they are are only console users and not power users.
+
+### How to Edit VCenter Roles
+
+Logged in as an admin account on VCenter, Navigate to administration (top left three lines, "administration" in pane that pops out), navigate to Access Control>Roles, find and select Virtual Machine console user, clone and name "Virtual Machine Console User No Power" or something similar, select cloned role that was created, and edit. In the below example, we are disabling these users from using power options on VMs (power on or power off).
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-6/edit-roles.jpg?raw=true)
+
+Now click save and go back to VMs and Templates. Click on "shared-vms" folder and go to permissions tab. Select "NADEAU\sys350-restricted-user", edit the role to be the one we just created, check propogate to children, and hit ok. Now we can log out and log back in as a restricted user to see that we can no longer power on or off a VM. The screenshot below shows that we can know longer power on the VM as our other restricted user, "charlie", meaning the role edit worked!
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-6/power-option-disabled.jpg?raw=true)
