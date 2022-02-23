@@ -2,6 +2,8 @@
 
 ### Summary
 
+In this lab, we added a new NFS datastore to our VCenter environment. We ended up deploying an OVF template onto that NFS share as well (an XUbuntu base image). This part of the lab was a little confusing at first as I was making sure I could connect to my NFS share in my environment but was having difficulties due to my xUbuntu mgmt VM being a little buggy. I was able to fix this by using CIFS utils to get around my buggy file manager and confirm I could connect to it. Also, the exporting of the xUbuntu OVF file took a long time as well which slowed down productivity for me, but it eventually finished without any errors. After that, I played around with roles in VCenter by making different Users and Groups in AD and giving them different roles for different folders that they would need access too. I also cloned and edited some of these roles so that they could fit some more of my needs (disabling power options to users with the role). The roles section was relatively smooth and a good refresher for me as I have done a bunch of this sort of stuff at the Leahy Center.
+
 ### Connecting to our SMB shared folder
 
 I connected to my SMB shared folder using CIFS to mount it onto my drive. These are the following commands I ran to get it working
@@ -62,7 +64,7 @@ Now you should be able to log in as alice, bob, or charlie and see the "shared-v
 
 Logged in as an admin account on VCenter, Navigate to administration (top left three lines, "administration" in pane that pops out), navigate to Access Control>Roles, find and select Virtual Machine console user, clone and name "Virtual Machine Console User No Power" or something similar, select cloned role that was created, and edit. In the below example, we are disabling these users from using power options on VMs (power on or power off).
 
-![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-6/edit-roles.jpg?raw=true)
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-6/editing-role.jpg?raw=true)
 
 Now click save and go back to VMs and Templates. Click on "shared-vms" folder and go to permissions tab. Select "NADEAU\sys350-restricted-user", edit the role to be the one we just created, check propogate to children, and hit ok. Now we can log out and log back in as a restricted user to see that we can no longer power on or off a VM. The screenshot below shows that we can know longer power on the VM as our other restricted user, "charlie", meaning the role edit worked!
 
