@@ -41,3 +41,13 @@ This action will take a while, so take a break during this step. After it finish
 To do this right-click "sys350" in VMs and Templates, New Folder,  New VM and Templates Folder. Let's make "Nested ESXi", "Production", and "rbac" folders in the root of "sys350". In the "rbac" folder that was just made, create 4 more folders as well ("alice", "bob", "charlie", and "shared-vms").
 
 Next, make 3 domain users on your AD named "alice", "bob", and "charlie" via AD Users and Computers. Also, crete two groups called "sys350-power-user" and "sys350-restricted-user". Add Alice to the power user group and bob + charlie to the restricted user group.
+
+If you try to log into VCenter using any of these new accounts, you will get errors saying that they do not have permissions on the VCenter server. To fix this, we must give them permissions using an admin account on VCenter
+
+To give permissions, log in to VCenter with an admin account, right click on the VM folder you want a group to have access to (alice), specify the domain of the user/group (nadeau.local), the user/group (sys350-power-user), and role they will have in the folder (Virtual machine power user). Check Propagate to children so that any VMs/Folders/Templates made in the folder will automatically be made available to those who have access to the folder.
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-6/Add-Permissions-Alice.JPG?raw=true)
+
+You can now move a VM into the folder, logout and log back in as alice to see that you should only have access to the VMs in that folder like below.
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-6/Alice-Perms.JPG?raw=true)
