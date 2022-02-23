@@ -51,3 +51,9 @@ To give permissions, log in to VCenter with an admin account, right click on the
 You can now move a VM into the folder, logout and log back in as alice to see that you should only have access to the VMs in that folder like below.
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-6/Alice-Perms.JPG?raw=true)
+
+Next, we will give our power users power user access onto the shared-vms folder and restricted users console user access. You can use the same methods used above to add permissions to this folder. Below is what the perms should look like once added.
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-6/shared-vms-perms.JPG?raw=true)
+
+Now you should be able to log in as alice, bob, or charlie and see the "shared-vms" folder. However, there are only limited actions bob and charlie can do compared to alice as they are are only console users and not power users.
