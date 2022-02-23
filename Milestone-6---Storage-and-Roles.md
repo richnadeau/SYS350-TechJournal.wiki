@@ -38,4 +38,6 @@ This action will take a while, so take a break during this step. After it finish
 
 ### Setting up Roles for Users
 
-To do this right-click "sys350" in VMs and Templates, New Folder,  New VM and Templates Folder. Let's make "Nested ESXi", "Production", and "rbac" folders in the root of "sys350". In the "rbac" folder that was just made, create 4 more folders as well ("alice", "bob", "charlie", and "shared-vms")
+To do this right-click "sys350" in VMs and Templates, New Folder,  New VM and Templates Folder. Let's make "Nested ESXi", "Production", and "rbac" folders in the root of "sys350". In the "rbac" folder that was just made, create 4 more folders as well ("alice", "bob", "charlie", and "shared-vms").
+
+Next, make 3 domain users on your AD named "alice", "bob", and "charlie" via AD Users and Computers. Also, crete two groups called "sys350-power-user" and "sys350-restricted-user". Add Alice to the power user group and bob + charlie to the restricted user group.
