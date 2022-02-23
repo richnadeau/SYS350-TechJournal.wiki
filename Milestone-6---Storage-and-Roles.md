@@ -36,4 +36,6 @@ Right Click on sys350 and select Deploy OVF template... option. Select URL and p
 
 This action will take a while, so take a break during this step. After it finishes, if you haven't already, let's make folders for our VMs.
 
+### Setting up Roles for Users
+
 To do this right-click "sys350" in VMs and Templates, New Folder,  New VM and Templates Folder. Let's make "Nested ESXi", "Production", and "rbac" folders in the root of "sys350". In the "rbac" folder that was just made, create 4 more folders as well ("alice", "bob", "charlie", and "shared-vms")
