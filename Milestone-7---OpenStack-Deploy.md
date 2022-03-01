@@ -1,3 +1,5 @@
+# Milestone 7
+
 ### Summary
 
 Today we installed xUbuntu on bare metal and networked it on skiff's network. After doing this, we installed Chrome Remote Desktop onto the xUbuntu system so that we can stop having to use it in person and instead use it remotely. When that was done and the PC was put back in the back of the room, we remoted in using CRD and installed OpenStack. OpenStack took only about 10 minutes to install which is leagues faster that ESXi took. It will pretty easy to install as well using Ubuntu Openstack's resources and documentation. The only difficulties I ran into during this lab was getting Chrome Remote Desktop to work. Once I learned that I needed to be logged out of the machine for CRD to work, it was able to work without any issues. This issue happened because xUbuntu will not allow more than one session at a time on the system.
