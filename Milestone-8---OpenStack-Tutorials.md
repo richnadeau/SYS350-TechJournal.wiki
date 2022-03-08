@@ -145,9 +145,25 @@ First, let's change the admin password if we haven't already. [Here](https://git
 
 **Application -** Credentials provides access to application credentials.
 
+### Templates
+
+**Managing Images**
+
+First let's download Ubuntu 20.04 LTS. After that is done, run the following command to upload the Ubuntu 20.04 LTS image to Glance.
+
+`$ openstack --insecure image create --disk-format qcow2 --min-disk 8 --min-ram 512 --file ~/Downloads/focal-server-cloudimg-amd64-disk-kvm.img --public 20.04`
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/templates-1.JPG)
+
+Now let's create a flavor. A flavor is an instance template which can be used to set the hardware settings on a new instance.
+
+`openstack --insecure flavor create --ram 1024 --disk 10 --vcpus 1 myflavor`
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/templates-2.JPG)
+
 ### Teardown
 
-To teardown your Openstack instance by running these following commands
+To teardown your Openstack instance by running these following command.
 
 ```
 sudo snap stop microstack
