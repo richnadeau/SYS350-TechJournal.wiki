@@ -163,6 +163,33 @@ Now let's create a flavor. A flavor is an instance template which can be used to
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/templates-2.JPG)
 
+### Identities
+
+**Manage Domains**
+
+To create a new domain, run this command.
+
+`openstack --insecure domain create --description "My domain" mydomain`
+
+To create a user on and add it to the admin role on this new domain, run these commands.
+
+```
+openstack --insecure user create --domain mydomain --password admin admin
+openstack --insecure role add --domain mydomain --user-domain mydomain --user admin admin
+```
+
+Next, we will need to enable multi domain support so that we can use that newly created domain to log in. Run these commands to enable that feature.
+
+```
+sudo bash -c 'cat > /var/snap/microstack/common/etc/horizon/local_settings.d/_10_enable_multidomain_support.py' << EOF
+
+OPENSTACK_KEYSTONE_MULTIDOMAIN_SUPPORT = True
+
+EOF
+
+sudo snap restart microstack.horizon-uwsgi
+```
+
 ### Teardown
 
 To teardown your Openstack instance by running these following command.
