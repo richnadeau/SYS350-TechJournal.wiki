@@ -155,6 +155,8 @@ First let's download Ubuntu 20.04 LTS. After that is done, run the following com
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/templates-1.JPG)
 
+**Manage Flavors**
+
 Now let's create a flavor. A flavor is an instance template which can be used to set the hardware settings on a new instance.
 
 `openstack --insecure flavor create --ram 1024 --disk 10 --vcpus 1 myflavor`
