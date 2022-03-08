@@ -54,6 +54,57 @@ If you need help getting the "admin-openrc.sh" file, navigate to the GUI and log
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/components-5.JPG)
 
+### Services
+**Listing Openstack Services**
+
+The following command will list your Openstack services.
+
+`openstack --insecure catalog list`
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/services-1.JPG)
+
+**Using Keystone Service**
+
+Helps list users
+
+`openstack --insecure user list`
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/services-2.JPG)
+
+**Using Glance Service**
+
+Helps list images
+
+`openstack --insecure image list`
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/services-3.JPG)
+
+**Using Neutron service**
+
+Helps list networks
+
+`openstack --insecure network list`
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/services-4.JPG)
+
+**Using Nova service**
+
+Listing Hypervisors
+
+`openstack --insecure hypervisor list`
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/services-5.JPG)
+
+**Using Cinder Service**
+
+Listing Volumes
+
+`openstack --insecure volume list`
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/services-6.JPG)
+
+NOTE: There is no volumes currently so its ok if empty
+
 ### Teardown
 
 To teardown your Openstack instance by running these following commands
