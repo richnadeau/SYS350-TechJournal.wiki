@@ -105,6 +105,46 @@ Listing Volumes
 
 NOTE: There is no volumes currently so its ok if empty
 
+### Dashboard
+
+First, let's change the admin password if we haven't already. [Here](https://github.com/richnadeau/SYS350-TechJournal/wiki/Milestone-7---OpenStack-Deploy#installing-openstack) is a guide on how to do at the bottom of my documentation from last week. We will want to run the source command again and insert our new password so that it works again as well
+
+`source ~/Downloads/admin-openrc.sh`
+
+**Project Menu**
+
+**API Access -** provides information about API endpoints of OpenStack services.
+
+**Compute -** provides access to project compute resources, such as instances.
+
+**Volumes -** provides access to project storage resources, such as persistent block storage volumes.
+
+**Network -** provides access to project network resources, such as virtual networks.
+
+**Admin Menu**
+
+**Overview -** displays usage metrics across all projects.
+
+**Compute -** provides access to global compute resources, such as hypervisors.
+
+**Volume -** provides access to global storage resources, such as volume types.
+
+**Network -** provides access to global network resources, such as RBAC policies.
+
+**System -** provides access to global settings, such as quotas.
+
+**Identity Menu**
+
+**Projects -** provides access to project accounts.
+
+**Users -** provides access to user accounts.
+
+**Groups -** provides access to user groups.
+
+**Roles -** provides access to user roles.
+
+**Application -** Credentials provides access to application credentials.
+
 ### Teardown
 
 To teardown your Openstack instance by running these following commands
