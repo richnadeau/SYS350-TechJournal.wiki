@@ -190,6 +190,48 @@ EOF
 sudo snap restart microstack.horizon-uwsgi
 ```
 
+Now if you navigate to the GUI site, you should have a domain option and can log into your admin account on the domain we just created.
+
+**Manage Roles**
+
+Create roles in OpenStack using the following command
+
+`openstack --insecure role create _member_`
+
+
+**Manage Projects**
+
+To create a project, run this following command.
+
+`openstack --insecure project create --domain mydomain myproject`
+
+**Manage Users and Groups**
+
+To create user, run this following command
+
+`openstack --insecure user create --domain mydomain --password mypassword myuser`
+
+To create a group, run this command
+
+`openstack --insecure group create --domain mydomain mygroup`
+
+**Manage Membership and Assignments**
+
+Add User to a group using this following command
+
+`openstack --insecure group add user --group-domain mydomain --user-domain mydomain mygroup myuser`
+
+Assign member role to a group using this command
+
+`openstack --insecure role add --project myproject --project-domain mydomain --group mygroup member`
+
+Let's Finish Setting Up our Admin user by running these following commands
+
+```
+openstack --insecure role add --project myproject --project-domain mydomain --user admin --user-domain mydomain member
+openstack --insecure role add --project myproject --project-domain mydomain --user admin --user-domain mydomain admin
+```
+
 ### Teardown
 
 To teardown your Openstack instance by running these following command.
