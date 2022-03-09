@@ -374,7 +374,7 @@ openstack --insecure server add floating ip myinstance-1 $IP
 
 Set perms for key file
 
-`chmod 0400 /home/guardian/Downloads/mykeypair.pem`
+`chmod 0400 ~/Downloads/mykeypair.pem`
 
 Attempt SSH
 
