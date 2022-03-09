@@ -259,6 +259,59 @@ openstack --insecure server list
 
 NOTE: Use the "mydomain" admin password for the source command as this is the myproject rc.
 
+### Multi-Tenancy
+
+Multi-Tenancy is on by default.
+
+**Switching to a User Account**
+
+Log in to your created user account and download the RC File similar to how we did before. Then run the following source command.
+
+`source ~/Downloads/myproject-openrc.sh`
+
+You will now be interacting with OpenStack in CLI as a normal user.
+
+**Manage Tenant Resources**
+
+Let's create a keypair using the Openstack client.
+
+`openstack --insecure keypair create --private-key ~/Downloads/mykeypair.pem --type ssh mykeypair`
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/tenants-1.JPG)
+
+List key pairs using this command
+
+`openstack --insecure keypair list`
+
+### Network
+
+**Display Network Topology**
+
+**Networks -** overlay networks created on top of the physical network based on the underlying SDN platform.
+
+**Subnets -** IP addressing services inside of virtual networks, including the gateway, static routes, DHCP and DNS.
+
+**Routers -** connect subnets, enabling inter-tenant communication and access to networks external to OpenStack, including Internet.
+
+**Floating IPs -** enable access to instances from networks external to OpenStack through the NAT mechanism.
+
+**Security Groups -** are an implementation of network access control lists (ACLs), which can be used to limit access from/to instances.
+
+**Manage Networks and Subnets**
+
+create a network with this command
+
+`openstack --insecure network create mynetwork`
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/network-1.JPG)
+
+Create a subnet using this command
+
+`openstack --insecure subnet create --network mynetwork --subnet-range 192.168.0.0/24 --allocation-pool start=192.168.0.101,end=192.168.0.200 --dns-nameserver 8.8.8.8 mysubnet`
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/network-2.JPG)
+
+
 ### Teardown
 
 To teardown your Openstack instance by running these following command.
