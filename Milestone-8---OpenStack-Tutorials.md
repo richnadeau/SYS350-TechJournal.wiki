@@ -391,6 +391,8 @@ To attach a security group, execute the following command
 
 Then try commands to Attempt SSH again and you should be able to connect to your instance.
 
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/instance-2.JPG)
+
 **Delete instances**
 
 To delete instance, run the below command.
