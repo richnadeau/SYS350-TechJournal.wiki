@@ -311,6 +311,57 @@ Create a subnet using this command
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/network-2.JPG)
 
+**Manage Routers**
+
+Run the following OpenStack command to create a virtual Router
+
+`openstack --insecure router create myrouter`
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/network-3.JPG)
+
+Setting the external network as the gateway for the newly created virtual router using command line
+
+`openstack --insecure router set --external-gateway external myrouter`
+
+Now attach the router to the subnet we created using this following command
+
+`openstack --insecure router add subnet myrouter mysubnet`
+
+**Manage Floating IPs**
+
+To allocate floating IP, use this command
+
+`openstack --insecure floating ip create external`
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/network-4.JPG)
+
+**Manage Security Groups**
+
+Creating a security group
+
+`openstack --insecure security group create mysecuritygroup`
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/network-5.JPG)
+
+Adding a rule to the security group.
+
+`openstack --insecure security group rule create --remote-ip 0.0.0.0/0 --dst-port 22:22 --protocol tcp --ingress mysecuritygroup`
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/network-6.JPG)
+
+List all security groups
+
+`openstack --insecure security group rule list mysecuritygroup`
+
+### Instances
+
+**Launching Instances**
+
+To Launch an instance, use the following command
+
+`openstack --insecure server create --flavor myflavor --image 20.04 --network mynetwork --key-name mykeypair --min 2 --max 2 myinstance`
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/instance-1.JPG)
 
 ### Teardown
 
