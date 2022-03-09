@@ -383,6 +383,8 @@ IP=$(openstack --insecure floating ip list | tail -n 2 | head -n 1 | awk '{print
 ssh -i ~/Downloads/mykeypair.pem -o StrictHostKeyChecking=no ubuntu@$IP
 ```
 
+This will timeout, as we need to attach the appropriate security group to this instance for us to be able to SSH into it.
+
 To attach a security group, execute the following command
 
 `openstack --insecure server add security group myinstance-1 mysecuritygroup`
