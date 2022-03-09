@@ -171,12 +171,16 @@ To create a new domain, run this command.
 
 `openstack --insecure domain create --description "My domain" mydomain`
 
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/identities-1.JPG)
+
 To create a user on and add it to the admin role on this new domain, run these commands.
 
 ```
 openstack --insecure user create --domain mydomain --password admin admin
 openstack --insecure role add --domain mydomain --user-domain mydomain --user admin admin
 ```
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/identities-2.JPG)
 
 Next, we will need to enable multi domain support so that we can use that newly created domain to log in. Run these commands to enable that feature.
 
@@ -192,12 +196,15 @@ sudo snap restart microstack.horizon-uwsgi
 
 Now if you navigate to the GUI site, you should have a domain option and can log into your admin account on the domain we just created.
 
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/identities-3.JPG)
+
 **Manage Roles**
 
 Create roles in OpenStack using the following command
 
 `openstack --insecure role create _member_`
 
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/identities-4.JPG)
 
 **Manage Projects**
 
@@ -205,15 +212,21 @@ To create a project, run this following command.
 
 `openstack --insecure project create --domain mydomain myproject`
 
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/identities-5.JPG)
+
 **Manage Users and Groups**
 
 To create user, run this following command
 
 `openstack --insecure user create --domain mydomain --password mypassword myuser`
 
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/identities-6.JPG)
+
 To create a group, run this command
 
 `openstack --insecure group create --domain mydomain mygroup`
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/identities-7.JPG)
 
 **Manage Membership and Assignments**
 
@@ -231,6 +244,20 @@ Let's Finish Setting Up our Admin user by running these following commands
 openstack --insecure role add --project myproject --project-domain mydomain --user admin --user-domain mydomain member
 openstack --insecure role add --project myproject --project-domain mydomain --user admin --user-domain mydomain admin
 ```
+
+Now log into Openstack using your admin account on your "mydomain". You should now be able to see the projects tab, this means the commands worked! Now go to the top right where it says "admin">select Openstack RC File to download it. 
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/identities-8.JPG)
+
+Then run these following commands.
+
+```
+mv ~/Downloads/myproject-openrc.sh ~/Downloads/admin-openrc.sh
+source ~/Downloads/admin-openrc.sh
+openstack --insecure server list
+```
+
+NOTE: Use the "mydomain" admin password for the source command as this is the myproject rc.
 
 ### Teardown
 
