@@ -366,7 +366,7 @@ To Launch an instance, use the following command
 **Associate Floating IP**
 
 ```
-IP=$(openstack floating ip list | tail -n 2 | head -n 1 | awk '{print $4}')
+IP=$(openstack --insecure floating ip list | tail -n 2 | head -n 1 | awk '{print $4}')
 openstack --insecure server add floating ip myinstance-1 $IP
 ```
 
