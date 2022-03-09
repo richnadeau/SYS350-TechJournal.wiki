@@ -363,6 +363,38 @@ To Launch an instance, use the following command
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-8/instance-1.JPG)
 
+**Associate Floating IP**
+
+```
+IP=$(openstack floating ip list | tail -n 2 | head -n 1 | awk '{print $4}')
+openstack --insecure server add floating ip myinstance-1 $IP
+```
+
+**Attaching Security Group**
+
+Set perms for key file
+
+`chmod 0400 /home/guardian/Downloads/mykeypair.pem`
+
+Attempt SSH
+
+```
+IP=$(openstack floating ip list | tail -n 2 | head -n 1 | awk '{print $4}')
+ssh -i ~/Downloads/mykeypair.pem -o StrictHostKeyChecking=no ubuntu@$IP
+```
+
+To attach a security group, execute the following command
+
+`openstack --insecure server add security group myinstance-1 mysecuritygroup`
+
+Then try commands to Attempt SSH again and you should be able to connect to your instance.
+
+**Delete instances**
+
+To delete instance, run the below command.
+
+`openstack --insecure server delete myinstance-2`
+
 ### Teardown
 
 To teardown your Openstack instance by running these following command.
