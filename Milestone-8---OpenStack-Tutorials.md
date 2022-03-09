@@ -2,6 +2,13 @@
 
 ### Summary
 
+This week we just went over most of the [Openstack tutorials.](https://ubuntu.com/openstack/tutorials) I had no real troubles doing this milestone except when my GUI broke in the beginning of the lab. The fix for this is posted below this summary. Other than that, Openstack seems pretty straight forward to use using CLI and I feel like will be easier to script in future classes. Looking forward to dive into this more in future milestones. 
+
+```
+sudo systemctl restart snap.microstack.horizon-uwsgi 
+sudo systemctl restart snap.microstack.*
+```
+
 ### Components
 
 **Use MicroStack snap CLI**
