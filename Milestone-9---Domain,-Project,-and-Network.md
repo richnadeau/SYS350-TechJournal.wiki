@@ -76,7 +76,7 @@ Next, we will want to assign a subnet called "sys350subnet" to this network usin
 
 ![](https://user-images.githubusercontent.com/54722625/159591267-2f1842f5-8da4-437d-8e5e-658e25bf3fd1.png)
 
-Next we will need to ensure our network can get outbound traffic. Set up a router to do this will the following commands.
+Next we will need to ensure our network can get outbound traffic. Set up a router to do this with the following commands.
 
 ```
 openstack --insecure router create sys350router
@@ -84,3 +84,17 @@ openstack --insecure router set --external-gateway external sys350router
 openstack --insecure router add subnet sys350router sys350subnet
 openstack --insecure floating ip create external
 ```
+
+### Security Groups
+
+Next, we will need to set up security groups to allow inbound SSH, ICMP, and RDP. You can set up the security group using the following commands.
+
+```
+openstack --insecure security group create sys350securitygroup
+openstack --insecure security group rule create --remote-ip 0.0.0.0/0 --dst-port 22:22 --protocol tcp --ingress sys350securitygroup
+openstack --insecure security group rule create --remote-ip 0.0.0.0/0 --dst-port 3389:3389 --protocol tcp --ingress sys350securitygroup
+openstack --insecure security group rule create --remote-ip 0.0.0.0/0 --protocol icmp --ingress sys350securitygroup
+```
+
+
+
