@@ -41,4 +41,25 @@ EOF
 sudo snap restart microstack.horizon-uwsgi
 ```
 
-After microstack restarts, you should be able to login to the "Nadeau" domain when navigating to the login dashboard.
+After microstack restarts, you should be able to login to the "Nadeau" domain when navigating to the login dashboard. Now we will create a new project in this domain called "SYS350". Use the following command to do so.
+
+`openstack --insecure project create --domain Nadeau SYS350`
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-9/NewProject.JPG?raw=true)
+
+Next, we will want to give our domain admin account permissions to this project. Use the following commands to give the admin account member and admin roles to the "SYS350" project.
+
+```
+openstack --insecure role add --project SYS350 --project-domain Nadeau --user rich.nadeau-adm --user-domain Nadeau member
+openstack --insecure role add --project SYS350 --project-domain Nadeau --user rich.nadeau-adm --user-domain Nadeau admin
+```
+
+You should now be able to see your "SYS350" project when logging in as your domain admin account.
+
+Now we will log in as our domain admin account and download a RC File for our "SYS350" project. We will use this to make changes to our project so change the source using `source ~/Downloads/SYS350-openrc.sh`.
+
+We will now create a key pair for this project called "sys350" using the following command
+
+`openstack --insecure keypair create --private-key ~/Downloads/sys350.pem --type ssh sys350`
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-9/NewKeyPair.JPG?raw=true)
