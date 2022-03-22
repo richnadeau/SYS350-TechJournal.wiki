@@ -63,3 +63,15 @@ We will now create a key pair for this project called "sys350" using the followi
 `openstack --insecure keypair create --private-key ~/Downloads/sys350.pem --type ssh sys350`
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-9/NewKeyPair.JPG?raw=true)
+
+Now we will create a new "sys350" network on openstack using the following command.
+
+`openstack --insecure network create sys350`
+
+![](https://user-images.githubusercontent.com/54722625/159590662-011b58c8-2614-4946-97b2-54b3adebad5b.png)
+
+Next, we will want to assign a subnet called "sys350subnet" to this network using this following command. Subnet is 172.16.99.0/24.
+
+`openstack --insecure subnet create --network sys350 --subnet-range 172.16.99.0/24 --allocation-pool start=172.16.99.101,end=172.16.99.200 --dns-nameserver 8.8.8.8 sys350subnet`
+
+![](https://user-images.githubusercontent.com/54722625/159591267-2f1842f5-8da4-437d-8e5e-658e25bf3fd1.png)
