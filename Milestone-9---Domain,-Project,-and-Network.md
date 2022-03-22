@@ -10,3 +10,35 @@ Use sysctl commands to enable ip forwarding on your Microstack instance
 
 Also, edit `/etc/sysctl.conf` to ensure the changes stick after a reboot. Just uncomment the line in the file that says `#sysctl -w net.ipv4.ip_forward=1` and that should fix it.
 
+### Create New Domain
+
+Next we will create a new domain called "Nadeau" in our environment. The following command will help us do that
+
+`openstack --insecure domain create --description "Nadeau's Domain" Nadeau`
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-9/NewDomain.JPG?raw=true)
+
+If you are running into 401 authentication errors, be sure to download the most up to date `admin-rc.sh` and running the `source ~/Downloads/admin-openrc.sh` command and putting in your admin credentials.
+
+We will then want to create an admin user in this domain by running the following commands.
+
+```
+openstack --insecure user create --domain Nadeau --password <password> <admin user>
+openstack --insecure role add --domain Nadeau --user-domain Nadeau --user <admin user> admin
+```
+
+![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-9/NewAdminUser.JPG?raw=true)
+
+Next, we will want to enable multi tenancy so that we can log into our newly created domain, "Nadeau". Run these following lines of commands/code to enable that.
+
+```
+sudo bash -c 'cat > /var/snap/microstack/common/etc/horizon/local_settings.d/_10_enable_multidomain_support.py' << EOF
+
+OPENSTACK_KEYSTONE_MULTIDOMAIN_SUPPORT = True
+
+EOF
+
+sudo snap restart microstack.horizon-uwsgi
+```
+
+After microstack restarts, you should be able to login to the "Nadeau" domain when navigating to the login dashboard.
