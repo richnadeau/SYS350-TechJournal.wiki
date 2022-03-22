@@ -75,3 +75,12 @@ Next, we will want to assign a subnet called "sys350subnet" to this network usin
 `openstack --insecure subnet create --network sys350 --subnet-range 172.16.99.0/24 --allocation-pool start=172.16.99.101,end=172.16.99.200 --dns-nameserver 8.8.8.8 sys350subnet`
 
 ![](https://user-images.githubusercontent.com/54722625/159591267-2f1842f5-8da4-437d-8e5e-658e25bf3fd1.png)
+
+Next we will need to ensure our network can get outbound traffic. Set up a router to do this will the following commands.
+
+```
+openstack --insecure router create sys350router
+openstack --insecure router set --external-gateway external sys350router
+openstack --insecure router add subnet sys350router sys350subnet
+openstack --insecure floating ip create external
+```
