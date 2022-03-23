@@ -96,7 +96,7 @@ openstack --insecure security group rule create --remote-ip 0.0.0.0/0 --dst-port
 openstack --insecure security group rule create --remote-ip 0.0.0.0/0 --protocol icmp --ingress sys350securitygroup
 ```
 
-### Launching and Instance
+### Launching an Instance
 
 Let's launch a cirros instance using the following command
 
@@ -105,11 +105,32 @@ Let's launch a cirros instance using the following command
 ![](https://user-images.githubusercontent.com/54722625/159803802-93802e31-21d6-4828-832b-6fca15663e01.png)
 
 
-Now let's assign this instance a floating IP by issuing this command.
+Now let's assign this instance a floating IP by issuing these commands.
 
 ```
 IP=$(openstack --insecure floating ip list | tail -n 2 | head -n 1 | awk '{print $4}')
 openstack --insecure server add floating ip sys350-cirros $IP
 ```
 
+Now we need to attach the security group we made to this instance. 
 
+`openstack --insecure server add security group sys350-cirros sys350securitygroup`
+
+Now we can connect to our instance using SSH with our "sys350" keypair.
+
+`ssh cirros@10.20.20.170 -i ~/Downloads/sys350.pem`
+
+![](https://user-images.githubusercontent.com/54722625/159812671-04873cfd-679f-4c30-bb58-332e2de005ad.png)
+
+Next, let's do the same thing but with a bullseye image. First, download the image [here.](https://cloud.debian.org/images/cloud/bullseye/latest/debian-11-generic-amd64.qcow2) Then run the following command to upload this image to your "sys350" project.
+
+`openstack --insecure image create --disk-format qcow2 --min-disk 8 --min-ram 512 --file ~/Downloads/debian-11-generic-amd64.qcow2 --public bullseye`
+
+![](https://user-images.githubusercontent.com/54722625/159813724-32768194-6803-48f5-9195-a23b64dd3fdf.png)
+
+Then run the same commands we did for our cirros instance and it should be all set to go. Below is the list of commands I used to get a bullseye instance up and operational:
+
+```
+openstack --insecure server create --flavor m1.small --image bullseye --network sys350 --key-name sys350 bullseye
+
+```
