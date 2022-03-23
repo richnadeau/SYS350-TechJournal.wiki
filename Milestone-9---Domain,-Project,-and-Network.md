@@ -96,5 +96,20 @@ openstack --insecure security group rule create --remote-ip 0.0.0.0/0 --dst-port
 openstack --insecure security group rule create --remote-ip 0.0.0.0/0 --protocol icmp --ingress sys350securitygroup
 ```
 
+### Launching and Instance
+
+Let's launch a cirros instance using the following command
+
+`openstack --insecure server create --flavor m1.small --image cirros --network sys350 --key-name sys350 sys350-cirros`
+
+![](https://user-images.githubusercontent.com/54722625/159803802-93802e31-21d6-4828-832b-6fca15663e01.png)
+
+
+Now let's assign this instance a floating IP by issuing this command.
+
+```
+IP=$(openstack --insecure floating ip list | tail -n 2 | head -n 1 | awk '{print $4}')
+openstack --insecure server add floating ip sys350-cirros $IP
+```
 
 
