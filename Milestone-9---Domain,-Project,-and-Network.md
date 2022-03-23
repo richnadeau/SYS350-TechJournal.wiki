@@ -132,5 +132,12 @@ Then run the same commands we did for our cirros instance and it should be all s
 
 ```
 openstack --insecure server create --flavor m1.small --image bullseye --network sys350 --key-name sys350 bullseye
-
+openstack --insecure server add floating ip bullseye $IP
+openstack --insecure server add security group bullseye sys350securitygroup
 ```
+
+You will now be able to SSH into the box using this command.
+
+`ssh debian@10.20.20.170 -i ~/Downloads/sys350.pem`
+
+If you get an error message, remove you "known hosts" file in the .ssh directory then try again. Since it shares the same floating IP as your Cirros instance, your box will think there is a MitM attack going on and reject connection.
