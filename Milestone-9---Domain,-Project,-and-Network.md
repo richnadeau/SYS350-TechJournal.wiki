@@ -2,6 +2,10 @@
 
 ### Summary
 
+In this milestone, we first set up ip forwarding on our Microstack instance. Then we created a new Domain in our openstack, created an admin user in that domain, added a new project to that domain, added member and admin roles to that project for my domain admin user, and then created an ssh key pair for our future instances. Then in our project as our domain admin user, we got to create and configure a new network, router, and security group. Finally, we set up and start instances giving them floating IPs and adding them to security groups so that we could SSH into them. This whole process was relatively painless and was fun to do using command line. I am still not too familiar with the GUI and how that works as I am not a big fan of how it looks in comparison to VCenter/VSphere, so that is why I mostly stuck with command line in this milestone.
+
+Although OpenStack is free, it definitely comes with some disadvantages when compared to its paid vSphere counterpart. I feel like personally, the GUI is kind of not as straight forward as vSphere/VCenter is which means a lot especially if you have people logging into your GUI environment everyday to do work in the environment they have permissions to. However, I can say that I am really liking how easy it is to use OpenStack CLI via Openstack client. The commands are pretty straight forward and I have not had any major issues running any of their commands yet. I think it will make it easier to write scripts for when compared to VCenter (pyvmomi anyways, PowerCLI scripting was not too bad).
+
 ### Enabling IP Forwarding
 
 Use sysctl commands to enable ip forwarding on your Microstack instance
@@ -10,7 +14,7 @@ Use sysctl commands to enable ip forwarding on your Microstack instance
 
 Also, edit `/etc/sysctl.conf` to ensure the changes stick after a reboot. Just uncomment the line in the file that says `#sysctl -w net.ipv4.ip_forward=1` and that should fix it.
 
-### Create New Domain
+### Create New Domain with Admin User
 
 Next we will create a new domain called "Nadeau" in our environment. The following command will help us do that
 
@@ -54,6 +58,8 @@ openstack --insecure role add --project SYS350 --project-domain Nadeau --user ri
 openstack --insecure role add --project SYS350 --project-domain Nadeau --user rich.nadeau-adm --user-domain Nadeau admin
 ```
 
+### SSH Keypair
+
 You should now be able to see your "SYS350" project when logging in as your domain admin account.
 
 Now we will log in as our domain admin account and download a RC File for our "SYS350" project. We will use this to make changes to our project so change the source using `source ~/Downloads/SYS350-openrc.sh`.
@@ -63,6 +69,8 @@ We will now create a key pair for this project called "sys350" using the followi
 `openstack --insecure keypair create --private-key ~/Downloads/sys350.pem --type ssh sys350`
 
 ![](https://github.com/richnadeau/SYS350-TechJournal/blob/main/Screenshots/Milestone-9/NewKeyPair.JPG?raw=true)
+
+### Networking
 
 Now we will create a new "sys350" network on openstack using the following command.
 
