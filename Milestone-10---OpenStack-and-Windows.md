@@ -24,3 +24,19 @@ I did not end up using PowerISO, I insteadjust added another CDROM to my instanc
 [Virtual Machine Manager](https://yooniks9.medium.com/openstack-create-windows-server-2016-2019-image-vmdk-part-ii-d4f24c880632)
 
 When going through the Virtual Machine Manager, add a pool for the directory your Windows Server ISO is, or alternatively move your Windows ISO to the pool it has access to. You may need to select the guest OS manually, which for me is Windows Server 2019>2 CPUS, 4096 mb of memory>25 GB allocated raw storage (check docs on how to do that)>Select customize config before install before selecting finish>Go to SATA Disk and change Disk bus to VirtIO. 
+
+### Importing Windows Image
+
+Use these following commands to upload your Windows 2019 Server image to the SYS350 project in your OpenStack environment.
+
+```
+sudo cp /var/lib/libvirt/images/win2019.img ~/Documents/
+sudo chown rnado:rnado ~/Documents/win2019.img 
+source ~/Downloads/SYS350-openrc.sh
+openstack --insecure image create --disk-format raw --min-disk 0 --min-ram 4096 --file ~/Documents/win2019.img --public winsrv2019
+```
+
+![image](https://user-images.githubusercontent.com/54722625/160726723-73173d05-0b92-4e02-a984-89530916a206.png)
+
+
+
