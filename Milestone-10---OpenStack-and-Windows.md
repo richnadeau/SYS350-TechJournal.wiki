@@ -33,10 +33,39 @@ Use these following commands to upload your Windows 2019 Server image to the SYS
 sudo cp /var/lib/libvirt/images/win2019.img ~/Documents/
 sudo chown rnado:rnado ~/Documents/win2019.img 
 source ~/Downloads/SYS350-openrc.sh
-openstack --insecure image create --disk-format raw --min-disk 0 --min-ram 4096 --file ~/Documents/win2019.img --public winsrv2019
+openstack --insecure image create --disk-format raw --min-disk 0 --min-ram 0 --file ~/Documents/win2019.img --public winsrv2019
 ```
 
 ![image](https://user-images.githubusercontent.com/54722625/160726723-73173d05-0b92-4e02-a984-89530916a206.png)
 
 
+Now, let's create a floating IP for our Windows 2019 Server to use.
 
+`openstack --insecure floating ip create external`
+
+Take note of the floating ip that was created
+
+Now let's create our Windows server instance off of our instance using the following commands. Create a flavor similar to mine so that you have the space, CPUs, RAM that you want for your instance. Create the instance from that flavor and the image. Add the instance to the security group. Then finally assign the floating ip you got earlier to the Windows Server.
+
+```
+openstack --insecure flavor create --ram 4096 --disk 30 --vcpus 2 mediumbigsys350
+openstack --insecure server create --flavor mediumbigsys350 --image winsrv2019 --network sys350 --key-name sys350 sys350-server19instance
+openstack --insecure server add security group sys350-server19instance sys350securitygroup
+openstack --insecure server add floating ip sys350-server19instance <my-floating-ip>
+```
+
+Now we will want to decrypt the administrator password using you sys350.pem key via the following command.
+
+`nova --insecure get-password "sys350-server19instance" 2>/dev/null | base64 -d | openssl rsautl -decrypt -inkey ./sys350.pem`
+
+Using that admin password, we can now RDP login to our Server 2019 instance using its administrator credentials. Install Remmina for RDP using the following commands.
+
+```
+sudo apt-add-repository ppa:remmina-ppa-team/remmina-next
+sudo apt update
+sudo apt install remmina remmina-plugin-rdp remmina-plugin-secret
+```
+
+Now open remmina, type in the floating ip that was assigned to your Windows Server instance, type in "Admin" for the admin account, type in the decrypted admin password and viola you are remoted into your instance!
+
+![image](https://user-images.githubusercontent.com/54722625/160734630-5ac15fed-fd6f-44ab-bc58-78d22bb9ca9e.png)
