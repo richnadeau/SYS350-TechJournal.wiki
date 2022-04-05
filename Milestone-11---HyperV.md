@@ -30,3 +30,21 @@ $msiArgs = @("/i", "$pwd\WAC.msi", "/qn", "/L*v", "log.txt", "SME_PORT=6516", "S
 Start-Process msiexec.exe -Wait -ArgumentList $msiArgs
 ```
 
+You should not be able to connect to WAC through HTTPS://<Your-IP/Hostname>:6516
+
+When Connected, we will want to update our Extensions. In WAC, select the server you want to manage. Then go to the extension you want to update. You will be then be prompted to "update now" like below.
+
+![image](https://user-images.githubusercontent.com/54722625/161794073-e813c120-3379-4565-8d67-31aaad85a8a9.png)
+
+It will redirect you to the extensions page, there select the extension you want to update, then hit update!
+
+![image](https://user-images.githubusercontent.com/54722625/161794375-88cc345d-9f2d-461d-b0ba-98b901e957db.png)
+
+Now we can start to make VMs.
+
+### Creating VMs
+
+Lets first create a PFSense box with One Adapter on our WAN and the other on our LAN.
+
+
+
