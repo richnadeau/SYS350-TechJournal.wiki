@@ -44,7 +44,17 @@ Now we can start to make VMs.
 
 ### Creating VMs
 
-Lets first create a PFSense box with One Adapter on our WAN and the other on our LAN.
+Lets first create a PFSense box with One Adapter on our WAN and the other on our LAN. First, you will need to download a PFSense ISO onto your Windows Datacenter Server. Next, through Windows Admin Center, manage you Super8 Server, go to the Virtual Machines Extension, select Add, and set the following settings:
+
+![image](https://user-images.githubusercontent.com/54722625/161802119-9ef8ae1c-6932-4ae8-a7a5-0b95ac9a2bec.png)
+
+![image](https://user-images.githubusercontent.com/54722625/161802196-3b899cdf-4e0f-45b3-a306-ba3f53f1316b.png)
+
+Then select "Create". You will then want to select the newly created VM and go to "Settings" for it. Here you will change the boot order so that the CD is first, ensure secure boot is off, and Add an new virtual network adapter to the box in the network settings so it looks like below
+
+![image](https://user-images.githubusercontent.com/54722625/161802735-9f40d9a3-9450-468d-a54e-64770a25d250.png)
+
+You can now finally turn on your VM, connect to it, and complete the install process.
 
 
 
