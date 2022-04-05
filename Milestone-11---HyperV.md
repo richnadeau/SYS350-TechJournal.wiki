@@ -15,3 +15,18 @@ From here, select Windows Datacenter 2019 and delete any partitions on the small
 First, we will want to enable remote desktop on the server which can be done via Server Manager>Local Server. Then, go to Add Roles & Features and install HyperV onto your server. Set defaults except for select Ethernet 8 for your Virtual Switch, Live Migrations can be checked, and set your default VM Disk and Configuration paths to be on your D Drive as it is larger. Finish the Install and select auto restart so that Hyper V can install.
 
 ![image](https://user-images.githubusercontent.com/54722625/161778312-a6545042-e8df-4854-b01b-62630b61e2ce.png)
+
+After this install, your server will reboot, let's manage Hypervisor and create an internal, external, and nat (optional) vSwitches. When in the Hyper-V Manager, right-click "SUPER-X" then click Virtual Switch Manager... In the virtual switch manager, add a HyperV-WAN (I edited external network that already existed), LAN-Internal internal network, and nat internal network (optional). Depending on your environment, you may need to set some static IP addresses. Should look something like this when you are done.
+
+![image](https://user-images.githubusercontent.com/54722625/161791518-236e0490-ce39-4674-886f-6a0af5939641.png)
+
+### Installing Windows Admin Center
+
+Next, we are going to install Windows Admin Center using these following commands.
+
+```
+Invoke-WebRequest 'https://aka.ms/WACDownload' -OutFile "$pwd\WAC.msi"
+$msiArgs = @("/i", "$pwd\WAC.msi", "/qn", "/L*v", "log.txt", "SME_PORT=6516", "SSL_CERTIFICATE_OPTION=generate")
+Start-Process msiexec.exe -Wait -ArgumentList $msiArgs
+```
+
