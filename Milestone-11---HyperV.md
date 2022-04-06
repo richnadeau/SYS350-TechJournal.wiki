@@ -56,5 +56,10 @@ Then select "Create". You will then want to select the newly created VM and go t
 
 You can now finally turn on your VM, connect to it, and complete the install process.
 
+We are now going to import a Windows 11 image VM meant for Hypervisor. Select Add and instead of "New" select "Import". Then find and select the folder on Super8 where you downloaded and extracted the image, Select the VM found in that folder, check ccreate unique ID for the VM and put it in your default location like below, then hit "Import".
+
+![image](https://user-images.githubusercontent.com/54722625/161885366-795444cf-6443-4cf3-b9ae-f1ef55f4e25c.png)
+
+After a while, it will eventually show up under your list of VMs. Let's edit the VM to make sure it is on Internal LAN network and give the VM 4 GB of RAM to work with. Now let's power on our Windows 11 VM. Get into a console for this VM and you should automatically be logged in as "User". 
 
 
