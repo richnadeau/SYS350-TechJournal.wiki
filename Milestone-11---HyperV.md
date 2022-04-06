@@ -54,12 +54,15 @@ Then select "Create". You will then want to select the newly created VM and go t
 
 ![image](https://user-images.githubusercontent.com/54722625/161802735-9f40d9a3-9450-468d-a54e-64770a25d250.png)
 
-You can now finally turn on your VM, connect to it, and complete the install process.
+You can now finally turn on your VM, connect to it, and complete the install process. I installed and configured it just like I did [here](https://github.com/richnadeau/SYS350-TechJournal/wiki/Milestone-1---ESXi-and-Basic-Networking#pfsense-config) except I just used 10.0.5.0/24 for LAN subnet instead of 10.0.17.2 and I select y to run a DHCP server for my LAN network so that machines I add to my internal LAN can get connected automatically. The WAN static IP I set as the same as my old PFSense VM as it no longer exists. Below is what the set up should look like.
 
-We are now going to import a Windows 11 image VM meant for Hypervisor. Select Add and instead of "New" select "Import". Then find and select the folder on Super8 where you downloaded and extracted the image, Select the VM found in that folder, check ccreate unique ID for the VM and put it in your default location like below, then hit "Import".
+![image](https://user-images.githubusercontent.com/54722625/161889736-4e81ba9b-dcd6-431e-aca9-a7ba181195eb.png)
+
+We are now going to import a Windows 11 image VM meant for Hypervisor. Select Add and instead of "New" select "Import". Then find and select the folder on Super8 where you downloaded and extracted the image, Select the VM found in that folder, check create unique ID for the VM and put it in your default location like below, then hit "Import".
 
 ![image](https://user-images.githubusercontent.com/54722625/161885366-795444cf-6443-4cf3-b9ae-f1ef55f4e25c.png)
 
-After a while, it will eventually show up under your list of VMs. Let's edit the VM to make sure it is on Internal LAN network and give the VM 4 GB of RAM to work with. Now let's power on our Windows 11 VM. Get into a console for this VM and you should automatically be logged in as "User". 
+After a while, it will eventually show up under your list of VMs. Let's edit the VM to make sure it is on Internal LAN network and give the VM 4 GB of RAM to work with. Now let's power on our Windows 11 VM. Get into a console for this VM and you should automatically be logged in as "User". You should now be all set to test out Windows 11 in your HyperV environment!
 
+![image](https://user-images.githubusercontent.com/54722625/161888541-bdefa497-ba02-4499-9e5a-ca8bd4a79b09.png)
 
