@@ -2,6 +2,8 @@
 
 ### Summary
 
+In this milestone, we installed Windows Datacenter 2019 onto our Super server via a flashed USB drive. After Windows Datacenter was installed, we went ahead and installed HyperV with Management tools onto the Server. After this installation, we set up virtual switches for our external (WAN) and internal (LAN) networks for our VMs. After the necessary networks were added, we then installed Windows Admin Center (WAC) and logged into it through the browser. From there that is where I created VMs, using the Virtual Machines extension. HyperV has been pretty fun to work with GUI wise as it is very GUI user friendly in my opinion, especially when compared to OpenStack. ISOs for VMs could be downloaded and stored anywhere on the Windows Server and VMs could be created and stored anywhere also making it pretty easy to comprehend. PFSense VM was created, installed, and configured so that the LAN can have connectivity to the Internet and DHCP. Importing VMs was pretty simple too as we ended up importing a Windows 11 evaluation VM and putting it on our Internal LAN network. Overall, fun milestone and I hope we get to mess with HyperV more before this class ends.
+
 ### Installing Windows Datacenter on our Super Server
 
 This week, we are overwriting our ESXi install with a Windows Datacenter install. First, we plugged in our USB with the UEFI install of Windows Datacenter 2019 on it. Then, we will power off then power back on our Super server. I used iKVM/HTML5 to see my console. As your super server is booting up, hit F11 to open the boot menu and select "UEFI Data traveler", or which ever USB you used to have your Windows UEFI files on to boot up Windows install.
