@@ -10,4 +10,7 @@ Next, go back to WAC and take a check point of your powered off Ubuntu VM. Selec
 
 ![image](https://user-images.githubusercontent.com/54722625/162995545-7a0c13a0-ef6b-4433-ab99-488a6076fed7.png)
 
-Name your checkpoint "base" or something similar.
+Name your checkpoint "base" or something similar. Next, you will want to go to your server and hunt down the .vhdx file for your base Ubuntu VM and set it to "Read-only" like below.
+
+![image](https://user-images.githubusercontent.com/54722625/162997728-3e6a3508-d837-4169-a49e-56f5620cebff.png)
+
