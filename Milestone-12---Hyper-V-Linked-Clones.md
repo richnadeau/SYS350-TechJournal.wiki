@@ -14,3 +14,10 @@ Name your checkpoint "base" or something similar. Next, you will want to go to y
 
 ![image](https://user-images.githubusercontent.com/54722625/162997728-3e6a3508-d837-4169-a49e-56f5620cebff.png)
 
+### Creating Child Disk
+
+Next, we will use Hyper-V Manager to create a child disk off of our base Ubuntu's .vhdx file.  Under Actions select new>Hard Disk. Hit next>VHDX, next>dynamically expanding, next>name of vm sonofubuntu.vhdx, make new folder for linked clone in D:\ drive called "sonofubuntu", next>Copy the contents of the specified virtual hard disk (make sure it's the path to the base ubuntu .vhdx), hit next then view summary and finish.
+
+![image](https://user-images.githubusercontent.com/54722625/163003627-e831c5e8-e35c-47c2-bfef-8fabfcd73569.png)
+
+After the new vitual hard disk is created,
