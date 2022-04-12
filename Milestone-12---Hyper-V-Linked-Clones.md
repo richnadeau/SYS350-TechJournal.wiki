@@ -20,4 +20,10 @@ Next, we will use Hyper-V Manager to create a child disk off of our base Ubuntu'
 
 ![image](https://user-images.githubusercontent.com/54722625/163005825-16075d5b-481a-4ad5-ba62-18a446e8c54f.png)
 
-After the new virtual hard disk is created, you should now see that your child VM is MB in size.
+After the new virtual hard disk is created, you should now see that your child VM is MB in size. Create a new VM like usual and use the child disk you just created as the disk for the VM.
+
+![image](https://user-images.githubusercontent.com/54722625/163007537-4640b2ee-eb3a-4b9e-b936-58a7050af8d1.png)
+
+![image](https://user-images.githubusercontent.com/54722625/163007693-0ca8c917-5fad-4214-b2bf-49bab09a2f8a.png)
+
+After the VM is created, you can power it on and use it like it was the parent VM. We finished sysprepping earlier.
