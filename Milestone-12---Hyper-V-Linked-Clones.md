@@ -27,3 +27,19 @@ After the new virtual hard disk is created, you should now see that your child V
 ![image](https://user-images.githubusercontent.com/54722625/163007693-0ca8c917-5fad-4214-b2bf-49bab09a2f8a.png)
 
 After the VM is created, you can power it on and use it like it was the parent VM. We finished sysprepping earlier.
+
+### HyperV Powershell Commands
+
+**Stopping a VM**
+
+`Stop-VM -Name <virtual machine name>` 
+
+**Creating New Checkpoint**
+
+`Get-VM -Name <VM Name> | Checkpoint-VM -SnapshotName <name for snapshot>`
+
+**Starting a VM**
+
+`Start-VM -Name <virtual machine name>`
+
+**Changing VM's Network Adapter**
