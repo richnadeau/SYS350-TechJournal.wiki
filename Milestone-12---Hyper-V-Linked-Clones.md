@@ -45,3 +45,11 @@ After the VM is created, you can power it on and use it like it was the parent V
 **Changing VM's Network Adapter**
 
 `Connect-VMNetworkAdapter -VMName <virtual machine name> -SwitchName <virtual switch name>`
+
+**Creating a Child Disk**
+
+`New-VHD -ParentPath <absolute parent path .vhdx file> -Path <absolute child path .vhdx file>`
+
+**Creating a Linked Clone**
+
+`New-VM -VHDPath <absolute child Path .vhdx file> -Name <virtual machine name> -MemoryStartupBytes <memory in bytes> -Generation <generation number> -SwitchName <virtual switch name>`
