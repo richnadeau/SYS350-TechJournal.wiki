@@ -2,6 +2,8 @@
 
 ### Summary
 
+In this milestone, we made a couple of base images for Ubuntu and an OS of our choosing (Windows 10), and eventually made linked clones from them using Hyper Visor. In this milestone, I found myself to be surprised that doing the Linked clones through the GUI was a bit more confusing for me than doing it through PowerShell. Looking forward to diving more into automation for this next week as it does not seem to be too terrible in comparison to PyVmomi that we did earlier this semester in my opinion.
+
 ### Preparing an Ubuntu Image
 
 Download an Ubuntu Desktop iso and sysprep it. When creating the VM from the ISO make sure to give the machine 1 processor, at least 2 GB of RAM, and put it on your WAN network. Create the VM then power it on. Remote into it to finish Ubuntu Desktop installation, this will take a while. When the install is finished, download [this script](https://github.com/gmcyber/480share/blob/master/hyperv-ubuntu-sealer.sh) to update and sysprep your Ubuntu box so it can be your base Ubuntu image to link your clones too. Once the script finishes running, remove any files you added to run it and shutdown the Ubuntu instance.
