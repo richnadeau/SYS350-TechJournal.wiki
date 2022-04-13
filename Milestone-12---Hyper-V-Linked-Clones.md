@@ -43,3 +43,5 @@ After the VM is created, you can power it on and use it like it was the parent V
 `Start-VM -Name <virtual machine name>`
 
 **Changing VM's Network Adapter**
+
+`Connect-VMNetworkAdapter -VMName <virtual machine name> -SwitchName <virtual switch name>`
